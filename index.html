@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic Island Imóveis</title>
+<meta name="claude:search" content="Site de imobiliária em Florianópolis com busca de imóveis. A pessoa filtra por imóveis prontos ou lançamentos, tipo, cidade e região num cartão de busca, ou descreve o que procura na barra Modo IA, e vê cartões de imóveis com foto, favoritos e detalhes. Visual elegante em azul-oceano e creme, foto aérea da Beira-Mar no topo, títulos em serifa, seções de bairros sobre a foto da ponte, serviços e contato.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: imobiliária local de alto padrão: clara e fácil de usar, com acabamento elegante.
+   IDEA: a vitrine da imobiliária com a Beira-Mar na janela: busca à mão, foto real atrás.
+   PICTURE: foto aérea da Beira-Mar no topo com véu azul-oceano; a ponte atrás dos bairros; o Centro atrás do contato.
+   COLOUR and TYPE: Oceano #0E2F4F, Concha #FBF8F1, Areia #F2E3B6 nos botões, Lagoa nos detalhes; Cormorant Garamond só em títulos grandes, Inter 400 no texto, Sora nos preços.
+   LAYOUT: cabeçalho fixo claro, hero com cartão de busca + barra IA à esquerda e título à direita, grade de cartões, bairros, serviços, contato, rodapé. */
+:root{color-scheme:light dark;
+--oc:#0E2F4F;--oc2:#0a2238;--lagoa:#A8D5EA;--areia:#F2E3B6;--mar:#1F6FA8;
+--bg:light-dark(#FBF8F1,#0a1c2e);--card:light-dark(#fff,#10273f);--ink:light-dark(#0E2F4F,#F1EEE6);--soft:light-dark(#3b5470,#b8c7d6);
+--line:light-dark(#e6dfd0,#24405c);--tint:light-dark(#EAF5FB,#132d48);--link:light-dark(#1F6FA8,#a8d5ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.04;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4vw,48px)}
+h3{font-family:Sora,Inter,sans-serif;font-weight:600;font-size:18px;line-height:1.3;margin:0}
+a{color:var(--link)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mar);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.kick{font-size:14px;font-weight:500;color:var(--soft);display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.kick::before{content:"";width:28px;height:2px;background:var(--areia)}
+.muted{color:var(--soft)}.small{font-size:13px}
+.ico{width:18px;height:18px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--oc);border-color:var(--oc);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:light-dark(rgba(251,248,241,.97),rgba(10,28,46,.97));backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.shadow{box-shadow:0 6px 24px rgba(14,47,79,.08)}
+.hd{display:flex;align-items:center;gap:16px;padding:12px max(4vw,16px);max-width:1320px;margin:0 auto}
+.logo img{height:46px;display:block}.logo .w{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .d{display:none}:root:not([data-theme=light]) .logo .w{display:block}}
+:root[data-theme=dark] .logo .d{display:none}:root[data-theme=dark] .logo .w{display:block}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;border-radius:10px}
+nav.main a:hover{background:var(--tint)}
+.hbtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:15px;font-weight:600;text-decoration:none}
+.hbtn:hover{border-color:var(--oc)}
+.fav-n{background:var(--areia);color:var(--oc);border-radius:99px;padding:0 7px;font-size:12px}
+@media(max-width:1060px){nav.main{display:none}.hd .first{margin-left:auto}}
+@media(max-width:560px){.hbtn span{display:none}.hbtn{padding:0 12px}.logo img{height:38px}}
+
+/* hero */
+.hero{position:relative;color:#fff;background:#0E2F4F url(img/hero.jpg) center 40%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,34,56,.88) 0%,rgba(10,34,56,.62) 45%,rgba(10,34,56,.35) 100%)}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(36px,5vw,72px) max(5vw,16px);max-width:1320px;margin:0 auto}
+.pitch .kick{color:#e3edf5}
+.pitch h1{font-size:clamp(44px,5.6vw,76px);line-height:1}
+.pitch h1 em{color:var(--areia)}
+.pitch p{font-size:18px;max-width:30em;color:#e9f1f7;margin:18px 0 26px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--areia);color:#fff;background:rgba(14,47,79,.5);text-decoration:none;font-weight:600;font-size:15px;backdrop-filter:blur(4px)}
+.pill:hover{background:var(--areia);color:var(--oc)}
+.search{background:rgba(251,248,241,.97);color:var(--oc);border-radius:24px;padding:18px;box-shadow:0 24px 50px rgba(0,0,0,.28)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#eef2f5;border-radius:999px;padding:4px;margin-bottom:12px}
+.tabs button{border:0;background:none;border-radius:999px;min-height:42px;font-weight:600;color:var(--oc);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--oc);color:#fff}
+.fld{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3ddd0;border-radius:16px;padding:8px 16px;margin-bottom:10px}
+.fld label{display:block;font-size:13px;color:#3b5470}
+.fld select{display:block;width:100%;border:0;background:none;font-size:16px;padding:2px 0;color:var(--oc);cursor:pointer;appearance:none;font-weight:500}
+.fld>div{flex:1}
+.go{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--areia);color:var(--oc);font-family:Sora;font-weight:600;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+.go:hover{background:#f6e9c2}
+.ai{margin-top:14px;background:#fff;color:var(--oc);border-radius:22px;padding:14px 14px 10px 18px;box-shadow:0 0 0 3px rgba(242,227,182,.65),0 24px 50px rgba(0,0,0,.28)}
+.ai textarea{width:100%;border:0;resize:none;font-size:17px;min-height:54px;background:none;color:var(--oc);outline:none;padding:2px 0}
+.ai textarea::placeholder{color:#6f8296}
+.ai .row{display:flex;align-items:center;gap:8px}
+.ai .tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--oc)}
+.send{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--oc);color:#fff;cursor:pointer;display:grid;place-items:center}
+.send:disabled{opacity:.6}
+@media(max-width:880px){.hero .in{grid-template-columns:minmax(0,1fr)}.pitch{order:-1}}
+
+/* seleção */
+.rhead{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.rhead select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--tint);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.clear{background:none;border:0;color:var(--link);cursor:pointer;font-weight:600;min-height:32px}
+.aibox{display:none;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--areia);border-radius:16px;padding:18px 20px;margin-bottom:28px}
+.aibox.on{display:flex}.aibox img{width:40px;flex:none}
+.aibox p{margin:0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(14,47,79,.14)}
+.ph{position:relative;aspect-ratio:16/11;overflow:hidden;background:#cdd7e0}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.card:hover .ph>img{transform:scale(1.05)}
+.badge{position:absolute;left:12px;top:12px;background:rgba(251,248,241,.96);color:var(--oc);font-weight:600;font-size:13px;border-radius:99px;padding:4px 11px}
+.badge.l{background:var(--oc);color:var(--areia)}
+.ilus{position:absolute;left:12px;bottom:10px;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.heart{position:absolute;right:10px;top:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--oc);display:grid;place-items:center;cursor:pointer}
+.heart[aria-pressed=true] svg{fill:#c43d55;stroke:#c43d55}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.loc{font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
+.loc span:last-child{font-size:12px}
+.specs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin-top:2px}
+.price{font-family:Sora;font-weight:600;font-size:21px;margin-top:auto;padding-top:12px;white-space:nowrap}
+.price small{font:500 13px Inter;color:var(--soft);display:block}
+.empty{grid-column:1/-1;text-align:center;padding:40px;border:1.5px dashed var(--line);border-radius:20px}
+.note{margin-top:22px;font-size:13px;color:var(--soft)}
+
+/* bairros */
+.ponte{position:relative;color:#fff;background:#0E2F4F url(img/ponte.jpg) center/cover no-repeat}
+.ponte::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,34,56,.55),rgba(10,34,56,.85))}
+.ponte .wrap{position:relative}
+.ponte p{color:#e3edf5;font-size:18px;max-width:36em}
+.ponte .kick{color:#e3edf5}
+.regs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:28px;align-items:start}@media(min-width:1000px){.regs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.regs>div{background:rgba(251,248,241,.96);color:var(--oc);border-radius:18px;padding:16px 18px}
+.regs h3{font-size:15px;color:#3b5470;font-weight:600;margin-bottom:6px}
+.regs button{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-top:1px solid #ece5d6;color:var(--oc);padding:8px 0;cursor:pointer;text-align:left;font-size:16px;font-weight:500;min-height:40px}
+.regs button:hover{color:var(--mar)}
+.regs button span{color:#3b5470;font-size:13px;font-weight:400}
+
+/* serviços */
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:28px}
+.sv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.sv:hover{border-color:var(--oc);transform:translateY(-3px)}
+.sv h3{margin:14px 0 6px}.sv p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.sv .go2{margin-top:auto;font-weight:600;color:var(--link)}
+.sv .ic{width:46px;height:46px;border-radius:14px;background:var(--areia);color:var(--oc);display:grid;place-items:center}
+
+/* contato */
+.contato{position:relative;color:#fff;background:#0E2F4F url(img/centro.jpg) center/cover no-repeat}
+.contato::before{content:"";position:absolute;inset:0;background:rgba(10,34,56,.88)}
+.cgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.cgrid p{color:#dce7f0;font-size:17px}
+.contato .kick{color:#dce7f0}
+form.f{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.f .full{grid-column:1/-1}
+form.f label{font-size:14px;color:#dce7f0;display:block;margin-bottom:4px}
+form.f input,form.f textarea,form.f select{width:100%;min-height:48px;border-radius:12px;border:0;padding:10px 14px;background:#fff;color:var(--oc);font-size:16px}
+form.f button{background:var(--areia);color:var(--oc);border:0}
+.ok{display:none;background:var(--lagoa);color:var(--oc);border-radius:12px;padding:12px 14px}
+@media(max-width:760px){.cgrid,form.f{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--oc2);color:#b9c9d8;font-size:14px;padding:44px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+footer img{height:54px;display:block}
+footer a{color:#e3edf5;text-decoration:none}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(6,20,34,.65);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.md{background:var(--card);color:var(--ink);border-radius:22px;max-width:780px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.md .ph{aspect-ratio:16/8}
+.md .x{position:absolute;right:10px;top:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--oc);cursor:pointer;font-size:22px}
+.md .bd{padding:22px 24px 26px}
+.md h2{font-size:clamp(30px,4vw,40px);margin:6px 0 4px}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="hdr">
+ <div class="hd">
+  <a class="logo" href="#topo" aria-label="Magic Island, início"><img class="d" src="logo.png" alt="Magic Island"><img class="w" src="logo-branco.png" alt="Magic Island"></a>
+  <nav class="main" aria-label="Principal">
+   <a href="#imoveis" data-modo="pronto">Imóveis prontos</a>
+   <a href="#imoveis" data-modo="lancamento">Lançamentos</a>
+   <a href="#bairros">Bairros</a>
+   <a href="#servicos">Serviços</a>
+   <a href="#contato">Contato</a>
+  </nav>
+  <button class="hbtn first" id="iaBtn" type="button"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8zM18 13l.9 2.1L21 16l-2.1.9L18 19l-.9-2.1L15 16l2.1-.9z"/></svg><span>IA</span></button>
+  <button class="hbtn" id="favBtn" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg><span>Favoritos</span><b class="fav-n" id="favN">0</b></button>
+ </div>
+</header>
+
+<section class="hero" id="topo">
+ <div class="in">
+  <div>
+   <form class="search" id="sform" role="search" aria-label="Busca de imóveis">
+    <div class="tabs seg" role="tablist">
+     <button type="button" role="tab" aria-selected="true" data-tab="pronto">Imóveis prontos</button>
+     <button type="button" role="tab" aria-selected="false" data-tab="lancamento">Lançamentos</button>
+    </div>
+    <div class="fld"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><div><label for="fTipo">Tipo de imóvel</label><select id="fTipo"><option value="">Todos os tipos</option></select></div></div>
+    <div class="fld"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><label for="fCidade">Cidade</label><select id="fCidade"><option value="">Todas as cidades</option></select></div></div>
+    <div class="fld"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg><div><label for="fRegiao">Região</label><select id="fRegiao"><option value="">Todas as regiões</option></select></div></div>
+    <button class="go" type="submit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</button>
+   </form>
+   <form class="ai" id="aiForm" aria-label="Busca com IA">
+    <label for="aiQ" class="sr">Descreva o imóvel que você procura</label>
+    <textarea id="aiQ" rows="2" placeholder="Ex.: apartamento de 3 quartos com vista para o mar, até 3 milhões"></textarea>
+    <div class="row">
+     <span class="tag"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8zM18 13l.9 2.1L21 16l-2.1.9L18 19l-.9-2.1L15 16l2.1-.9z"/></svg>Modo IA</span>
+     <button class="send" id="aiSend" type="submit" aria-label="Buscar com IA"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
+   </form>
+  </div>
+  <div class="pitch">
+   <div class="kick">Imobiliária em Florianópolis e região</div>
+   <h1>Imóveis à altura <em>da Ilha da Magia</em></h1>
+   <p>Do apartamento na Beira-Mar à casa com vista para a Lagoa, com quem conhece cada bairro da ilha.</p>
+   <div class="pills">
+    <a class="pill" href="#servicos">Anunciar meu imóvel ↗</a>
+    <a class="pill" href="#servicos">Avaliar meu imóvel ↗</a>
+    <a class="pill" href="#servicos">Indicar um imóvel ↗</a>
+    <a class="pill" href="#servicos">Para investidores ↗</a>
+    <a class="pill" href="#servicos">Para incorporadores ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="imoveis">
+ <div class="wrap">
+  <div class="aibox" id="aiBox" aria-live="polite"><img src="simbolo.png" alt=""><div><p id="aiTxt"></p><div class="chips" id="aiChips"></div></div></div>
+  <div class="rhead">
+   <div>
+    <div class="kick" id="rKick">Seleção Magic Island</div>
+    <h2 id="rTitle">Imóveis prontos</h2>
+    <div class="muted" id="rCount"></div>
+    <div class="chips" id="fChips"></div>
+   </div>
+   <label class="small muted">Ordenar <select id="sort"><option value="rel">Mais relevantes</option><option value="pa">Menor preço</option><option value="pd">Maior preço</option><option value="ad">Maior área</option></select></label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Imóveis de exemplo nesta primeira versão. As fotos dos cartões são recortes das imagens aéreas de Florianópolis e servem só como ilustração.</p>
+ </div>
+</section>
+
+<section class="band ponte" id="bairros">
+ <div class="wrap">
+  <div class="kick">Bairros</div>
+  <h2>Procure pelo bairro</h2>
+  <p>Do norte ao sul da ilha, e no continente. Toque num bairro para ver o que temos lá.</p>
+  <div class="regs" id="regs"></div>
+ </div>
+</section>
+
+<section class="band" id="servicos">
+ <div class="wrap">
+  <div class="kick">Serviços</div>
+  <h2>Para quem quer vender, investir ou construir</h2>
+  <div class="svc">
+   <a class="sv" href="#contato" data-assunto="Anunciar meu imóvel"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M12 11v6M9 14h6"/></svg></span><h3>Anunciar meu imóvel</h3><p>Fotos profissionais, divulgação e atendimento aos interessados, do primeiro contato à escritura.</p><span class="go2">Quero anunciar →</span></a>
+   <a class="sv" href="#contato" data-assunto="Avaliar meu imóvel"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Avaliar meu imóvel</h3><p>Uma avaliação com base em vendas reais do bairro, para saber quanto pedir.</p><span class="go2">Pedir avaliação →</span></a>
+   <a class="sv" href="#contato" data-assunto="Indicar um imóvel"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6M17 8h5M19.5 5.5v5"/></svg></span><h3>Indicar um imóvel</h3><p>Conhece alguém vendendo? Indique e acompanhe a negociação com a gente.</p><span class="go2">Fazer indicação →</span></a>
+   <a class="sv" href="#contato" data-assunto="Investir"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><h3>Para investidores</h3><p>Imóveis para renda e temporada, com estimativa de retorno por região.</p><span class="go2">Falar com consultor →</span></a>
+   <a class="sv" href="#contato" data-assunto="Incorporação"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V8l6-4v17M10 21h10V11l-6-3M14 13h2M14 17h2M6 12h2M6 16h2"/></svg></span><h3>Para incorporadores</h3><p>Terrenos, estudo de mercado e venda de lançamentos na planta.</p><span class="go2">Conversar →</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="band contato" id="contato">
+ <div class="wrap cgrid">
+  <div>
+   <div class="kick">Contato</div>
+   <h2>Vamos encontrar o seu lugar na ilha</h2>
+   <p>Deixe seu contato e o que procura. Um corretor da Magic Island responde pelo canal que você preferir.</p>
+   <p style="font-size:13px">Nesta versão de demonstração o formulário ainda não envia para a equipe.</p>
+  </div>
+  <form class="f" id="cform">
+   <div><label for="cNome">Nome</label><input id="cNome" required autocomplete="name"></div>
+   <div><label for="cTel">WhatsApp</label><input id="cTel" required inputmode="tel" autocomplete="tel"></div>
+   <div class="full"><label for="cAss">Assunto</label><select id="cAss"><option>Quero comprar</option><option>Anunciar meu imóvel</option><option>Avaliar meu imóvel</option><option>Indicar um imóvel</option><option>Investir</option><option>Incorporação</option></select></div>
+   <div class="full"><label for="cMsg">Mensagem</label><textarea id="cMsg" rows="3"></textarea></div>
+   <div class="full"><button class="btn" type="submit">Enviar mensagem</button></div>
+   <div class="full ok" id="cOk" role="status"></div>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <img src="logo-branco.png" alt="Magic Island">
+  <div><a href="#imoveis">Imóveis</a> · <a href="#bairros">Bairros</a> · <a href="#servicos">Serviços</a> · <a href="#contato">Contato</a><br>Florianópolis e região · Primeira versão do site, dezembro de 2026</div>
+ </div>
+</footer>
+
+<a class="wa" href="#contato" aria-label="Fale com a gente"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="md" id="md"></div></div>
+
+<script>
+{
+const IMOVEIS=[
+{c:'MI-1001',m:'pronto',t:'Apartamento',ti:'Frente mar com 3 suítes',b:'Jurerê Internacional',ci:'Florianópolis',r:'Norte da Ilha',p:4200000,a:186,q:3,v:3,f:['frente mar','piscina','varanda gourmet'],img:'c3'},
+{c:'MI-1002',m:'pronto',t:'Casa',ti:'Casa com vista para a Lagoa',b:'Lagoa da Conceição',ci:'Florianópolis',r:'Leste da Ilha',p:3150000,a:320,q:4,v:3,f:['vista lagoa','aceita pet','jardim','piscina'],img:'c5'},
+{c:'MI-1003',m:'pronto',t:'Apartamento',ti:'A 200 m da praia',b:'Campeche',ci:'Florianópolis',r:'Sul da Ilha',p:890000,a:78,q:2,v:1,f:['perto da praia','aceita pet','churrasqueira'],img:'c1'},
+{c:'MI-1004',m:'pronto',t:'Studio',ti:'Studio mobiliado para renda',b:'Centro',ci:'Florianópolis',r:'Centro',p:420000,a:32,q:1,v:0,f:['mobiliado','bom para investir','perto da UFSC'],img:'c2'},
+{c:'MI-1005',m:'pronto',t:'Cobertura',ti:'Cobertura sobre a Baía Norte',b:'Agronômica',ci:'Florianópolis',r:'Centro',p:2680000,a:240,q:3,v:3,f:['vista mar','piscina privativa','terraço'],img:'c4'},
+{c:'MI-1006',m:'pronto',t:'Casa',ti:'Casa colonial no pôr do sol',b:'Santo Antônio de Lisboa',ci:'Florianópolis',r:'Norte da Ilha',p:1950000,a:210,q:3,v:2,f:['vista mar','aceita pet','quintal'],img:'c5'},
+{c:'MI-1007',m:'pronto',t:'Apartamento',ti:'Dois quartos perto da UFSC',b:'Itacorubi',ci:'Florianópolis',r:'Centro',p:680000,a:64,q:2,v:1,f:['perto da UFSC','bom para investir'],img:'c2'},
+{c:'MI-1008',m:'pronto',t:'Terreno',ti:'Terreno plano em rua tranquila',b:'Ribeirão da Ilha',ci:'Florianópolis',r:'Sul da Ilha',p:520000,a:600,q:0,v:0,f:['vista mar','escritura'],img:'c8'},
+{c:'MI-1009',m:'pronto',t:'Apartamento',ti:'Com piscina, perto da praia',b:'Ingleses',ci:'Florianópolis',r:'Norte da Ilha',p:750000,a:70,q:2,v:1,f:['perto da praia','piscina','bom para investir'],img:'c1'},
+{c:'MI-1010',m:'pronto',t:'Apartamento',ti:'Amplo, com home office',b:'Córrego Grande',ci:'Florianópolis',r:'Centro',p:1250000,a:110,q:3,v:2,f:['aceita pet','home office','área verde'],img:'c4'},
+{c:'MI-1011',m:'pronto',t:'Apartamento',ti:'Três quartos perto de tudo',b:'Kobrasol',ci:'São José',r:'Continente',p:720000,a:98,q:3,v:2,f:['perto do comércio','aceita pet'],img:'c2'},
+{c:'MI-1012',m:'pronto',t:'Casa',ti:'Casa em bairro planejado',b:'Pedra Branca',ci:'Palhoça',r:'Continente',p:1380000,a:180,q:3,v:2,f:['condomínio','aceita pet','jardim'],img:'c8'},
+{c:'MI-2001',m:'lancamento',t:'Apartamento',ti:'Residencial Maré Alta',b:'Campeche',ci:'Florianópolis',r:'Sul da Ilha',p:980000,a:68,a2:112,q:2,q2:3,v:1,f:['perto da praia','piscina'],img:'c1',lan:'Entrega dez/2028'},
+{c:'MI-2002',m:'lancamento',t:'Apartamento',ti:'Brisa Norte Residence',b:'Jurerê Internacional',ci:'Florianópolis',r:'Norte da Ilha',p:2900000,a:150,a2:210,q:3,v:2,f:['perto da praia','rooftop'],img:'c3',lan:'Entrega jun/2029'},
+{c:'MI-2003',m:'lancamento',t:'Apartamento',ti:'Vista Estreito',b:'Estreito',ci:'Florianópolis',r:'Continente',p:540000,a:42,a2:74,q:1,q2:2,v:1,f:['vista da ponte','bom para investir'],img:'c6',lan:'Entrega nov/2027'},
+{c:'MI-2004',m:'lancamento',t:'Studio',ti:'Lagoa Jardim Studios',b:'Lagoa da Conceição',ci:'Florianópolis',r:'Leste da Ilha',p:650000,a:30,a2:45,q:1,v:0,f:['bom para investir','perto da Lagoa'],img:'c5',lan:'Entrega mar/2028'}
+];
+const REG=['Norte da Ilha','Leste da Ilha','Sul da Ilha','Centro','Continente'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const uniq=k=>[...new Set(IMOVEIS.map(i=>i[k]))].sort();
+const fill=(sel,arr)=>sel.insertAdjacentHTML('beforeend',arr.map(v=>`<option>${esc(v)}</option>`).join(''));
+fill($('#fTipo'),uniq('t'));fill($('#fCidade'),uniq('ci'));fill($('#fRegiao'),REG);
+
+let favs=[];try{favs=JSON.parse(localStorage.getItem('mi-favs')||'[]')}catch(e){}
+const st={modo:'pronto',tipo:'',cidade:'',regiao:'',bairro:'',soFav:false,ai:null};
+
+const hdr=$('#hdr');const onScroll=()=>hdr.classList.toggle('shadow',scrollY>10);addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const quartos=i=>i.q?`${i.q}${i.q2?'–'+i.q2:''} ${(i.q2||i.q)>1?'quartos':'quarto'}`:'';
+const area=i=>`${i.a}${i.a2?'–'+i.a2:''} m²`;
+const foto=(i,alt)=>`<img src="img/${i.img}.jpg" alt="${alt?esc(alt):''}" loading="lazy">`;
+
+function card(i){
+ const f=favs.includes(i.c);
+ return `<article class="card" data-c="${i.c}" tabindex="0" aria-label="${esc(i.ti)}">
+ <div class="ph">${foto(i)}<span class="badge ${i.m==='lancamento'?'l':''}">${i.m==='lancamento'?esc(i.lan):esc(i.t)}</span><span class="ilus">Imagem ilustrativa</span>
+ <button class="heart" data-fav="${i.c}" aria-pressed="${f}" aria-label="Favoritar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></button></div>
+ <div class="cb"><div class="loc"><span>${esc(i.b)}, ${esc(i.ci)}</span><span>${i.c}</span></div><h3>${esc(i.ti)}</h3>
+ <div class="specs"><span>${area(i)}</span>${i.q?`<span>${quartos(i)}</span>`:''}${i.v?`<span>${i.v} ${i.v>1?'vagas':'vaga'}</span>`:''}</div>
+ <div class="price">${i.m==='lancamento'?'<small>a partir de</small>':''}${brl(i.p)}</div></div></article>`;
+}
+
+function lista(){
+ if(st.ai){return st.ai.ids.map(c=>IMOVEIS.find(i=>i.c===c)).filter(Boolean).filter(i=>!st.soFav||favs.includes(i.c))}
+ return IMOVEIS.filter(i=>(st.soFav||i.m===st.modo)&&(!st.tipo||i.t===st.tipo)&&(!st.cidade||i.ci===st.cidade)&&(!st.regiao||i.r===st.regiao)&&(!st.bairro||i.b===st.bairro)&&(!st.soFav||favs.includes(i.c)));
+}
+function render(){
+ let L=lista();const s=$('#sort').value;
+ if(s==='pa')L=[...L].sort((a,b)=>a.p-b.p);if(s==='pd')L=[...L].sort((a,b)=>b.p-a.p);if(s==='ad')L=[...L].sort((a,b)=>(b.a2||b.a)-(a.a2||a.a));
+ $('#rTitle').textContent=st.soFav?'Seus favoritos':st.ai?'Selecionados para você':st.bairro?st.bairro:st.modo==='pronto'?'Imóveis prontos':'Lançamentos';
+ $('#rKick').textContent=st.ai?'Busca com IA':'Seleção Magic Island';
+ $('#rCount').textContent=L.length===1?'1 imóvel':`${L.length} imóveis`;
+ const ch=[st.tipo,st.cidade,st.regiao].filter(Boolean);
+ const filtrado=st.ai||st.soFav||st.bairro||ch.length;
+ $('#fChips').innerHTML=(st.ai?'':ch.map(c=>`<span class="chip">${esc(c)}</span>`).join(''))+(filtrado?'<button class="clear" id="clr" type="button">Limpar busca</button>':'');
+ $('#grid').innerHTML=L.length?L.map(card).join(''):`<div class="empty"><h3>Nada com esses filtros, por enquanto</h3><p class="muted">Tente outra região ou descreva o que procura na busca com IA. Se preferir, deixe seu contato e a gente avisa quando entrar algo assim.</p></div>`;
+ $('#favN').textContent=favs.length;$('#favBtn').setAttribute('aria-pressed',st.soFav);
+ $$('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===st.modo));
+}
+function limpar(){Object.assign(st,{tipo:'',cidade:'',regiao:'',bairro:'',soFav:false,ai:null});['#fTipo','#fCidade','#fRegiao'].forEach(s=>$(s).value='');$('#aiBox').classList.remove('on');render()}
+const irPara=()=>$('#imoveis').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+
+$('#regs').innerHTML=REG.map(r=>{const bs=[...new Set(IMOVEIS.filter(i=>i.r===r).map(i=>i.b))];return `<div><h3>${esc(r)}</h3>${bs.map(b=>{const n=IMOVEIS.filter(i=>i.b===b).length;return `<button data-b="${esc(b)}">${esc(b)}<span>${n}</span></button>`}).join('')}</div>`}).join('');
+
+function abrir(c){
+ const i=IMOVEIS.find(x=>x.c===c);if(!i)return;
+ $('#md').innerHTML=`<button class="x" id="mx" aria-label="Fechar">×</button><div class="ph">${foto(i,i.ti)}<span class="ilus">Imagem ilustrativa</span></div><div class="bd"><div class="muted small">${i.c} · ${i.m==='lancamento'?esc(i.lan):'Pronto para morar'}</div><h2 id="mT">${esc(i.ti)}</h2><div class="muted">${esc(i.b)}, ${esc(i.ci)} · ${esc(i.r)}</div>
+ <div class="feat"><span class="chip">${i.t}</span><span class="chip">${area(i)}</span>${i.q?`<span class="chip">${quartos(i)}</span>`:''}${i.v?`<span class="chip">${i.v} ${i.v>1?'vagas':'vaga'}</span>`:''}${i.f.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
+ <div class="price" style="font-size:28px;border:0;padding:0">${i.m==='lancamento'?'<small>a partir de</small>':''}${brl(i.p)}</div>
+ <p class="muted">Descrição completa, galeria de fotos e planta entram aqui quando a carteira real for cadastrada.</p>
+ <a class="btn pri" href="#contato" id="mInt">Tenho interesse</a></div>`;
+ $('#ov').classList.add('on');$('#mx').focus();
+ $('#mx').onclick=fechar;$('#mInt').onclick=()=>{fechar();$('#cMsg').value=`Tenho interesse no imóvel ${i.c} (${i.ti}, ${i.b}).`};
+}
+function fechar(){$('#ov').classList.remove('on')}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')fechar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fechar()});
+
+$('#grid').addEventListener('click',e=>{
+ const h=e.target.closest('[data-fav]');
+ if(h){e.stopPropagation();const c=h.dataset.fav;favs=favs.includes(c)?favs.filter(x=>x!==c):[...favs,c];try{localStorage.setItem('mi-favs',JSON.stringify(favs))}catch(_){}render();return}
+ const k=e.target.closest('.card');if(k)abrir(k.dataset.c);
+});
+$('#grid').addEventListener('keydown',e=>{const k=e.target.closest('.card');if(k&&e.key==='Enter'&&e.target===k)abrir(k.dataset.c)});
+document.addEventListener('click',e=>{if(e.target.id==='clr')limpar()});
+$$('.seg button').forEach(b=>b.onclick=()=>{st.modo=b.dataset.tab;st.ai=null;st.soFav=false;st.bairro='';$('#aiBox').classList.remove('on');render()});
+$$('nav.main a[data-modo]').forEach(a=>a.onclick=()=>{limpar();st.modo=a.dataset.modo;render()});
+$('#sform').addEventListener('submit',e=>{e.preventDefault();Object.assign(st,{tipo:$('#fTipo').value,cidade:$('#fCidade').value,regiao:$('#fRegiao').value,bairro:'',ai:null,soFav:false});$('#aiBox').classList.remove('on');render();irPara()});
+$('#sort').onchange=render;
+$('#favBtn').onclick=()=>{st.soFav=!st.soFav;render();irPara()};
+$('#regs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;limpar();st.bairro=b.dataset.b;st.modo=IMOVEIS.some(i=>i.b===st.bairro&&i.m==='pronto')?'pronto':'lancamento';render();irPara()});
+$('#iaBtn').onclick=()=>{$('#topo').scrollIntoView();$('#aiQ').focus()};
+$$('[data-assunto]').forEach(a=>a.addEventListener('click',()=>{$('#cAss').value=a.dataset.assunto}));
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const o=$('#cOk');o.style.display='block';o.textContent=`Obrigado, ${$('#cNome').value.split(' ')[0]}! Nesta versão de demonstração a mensagem não é enviada de verdade. No site final ela chega direto para a equipe.`});
+
+/* IA */
+$('#aiQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();buscarIA()}});
+$('#aiForm').addEventListener('submit',e=>{e.preventDefault();buscarIA()});
+
+let sampleP=null;const getSample=()=>{try{if(!sampleP&&window.claude&&window.claude.use)sampleP=window.claude.use('sample')}catch(e){}return sampleP};
+
+const NUM={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5};
+const BA=uniq('b');
+function local(q){
+ const n=norm(q),ch=[];let L=IMOVEIS.map(i=>({i,s:0}));
+ const cod=n.match(/mi-?\s?(\d{4})/);if(cod){const c='MI-'+cod[1];return{ids:IMOVEIS.filter(i=>i.c===c).map(i=>i.c),chips:[c],txt:IMOVEIS.some(i=>i.c===c)?`Achei o imóvel de código ${c}.`:`Não encontrei o código ${c}.`}}
+ const tipos={apartamento:/apartamento|apto|ape\b/,casa:/\bcasas?\b/,cobertura:/cobertura/,terreno:/terreno|lote/,studio:/studio|kitnet|estudio|loft/};
+ for(const[t,re]of Object.entries(tipos))if(re.test(n)){L=L.filter(x=>norm(x.i.t)===t);ch.push(t[0].toUpperCase()+t.slice(1))}
+ const mq=n.match(/(\d|um|uma|dois|duas|tres|quatro|cinco)\s*(quartos?|dorm|suites?|q\b)/);
+ if(mq){const k=NUM[mq[1]]||+mq[1];L=L.filter(x=>(x.i.q2||x.i.q)>=k);ch.push(`${k}+ quartos`)}
+ const mp=n.match(/(ate|maximo|max|menos de|abaixo de)\s*(r\$)?\s*([\d.,]+)\s*(milhoes|milhao|mi\b|mil|k)?/);
+ if(mp){let v=parseFloat(mp[3].replace(/\./g,'').replace(',','.'));const u=mp[4]||'';if(/mi/.test(u)&&!/mil$/.test(u))v*=1e6;else if(u==='mil'||u==='k')v*=1e3;else if(v<100)v*=1e6;L=L.filter(x=>x.i.p<=v);ch.push('até '+brl(v))}
+ for(const b of BA)if(n.includes(norm(b))||(b==='Lagoa da Conceição'&&/\blagoa\b/.test(n))){L=L.filter(x=>x.i.b===b);ch.push(b);break}
+ for(const[re,r]of[[/norte/,'Norte da Ilha'],[/\bsul\b/,'Sul da Ilha'],[/leste/,'Leste da Ilha'],[/continente/,'Continente']])if(re.test(n)){L=L.filter(x=>x.i.r===r);ch.push(r)}
+ for(const c of['São José','Palhoça'])if(n.includes(norm(c))){L=L.filter(x=>x.i.ci===c);ch.push(c)}
+ if(/lancamento|na planta/.test(n)){L=L.filter(x=>x.i.m==='lancamento');ch.push('Lançamento')}
+ if(/pronto|morar ja/.test(n)){L=L.filter(x=>x.i.m==='pronto');ch.push('Pronto')}
+ const soft=[[/praia|mar\b|frente mar|beira-?mar/,/praia|mar/,'Perto do mar'],[/pet|cachorro|gato|cao/,/pet/,'Aceita pet'],[/piscina/,/piscina/,'Piscina'],[/investi|renda|alug|airbnb|temporada/,/investir|mobiliado/,'Para investir'],[/vista/,/vista/,'Com vista'],[/quintal|jardim|verde/,/quintal|jardim|verde/,'Área verde'],[/ufsc|universidade|estud/,/ufsc/,'Perto da UFSC'],[/home office|trabalh/,/home office/,'Home office']];
+ for(const[qr,fr,lab]of soft)if(qr.test(n)){ch.push(lab);L.forEach(x=>{if(fr.test(norm(x.i.f.join(' '))))x.s+=2})}
+ if(/\bcentro\b/.test(n)&&!ch.includes('Centro')){L.forEach(x=>{if(x.i.r==='Centro')x.s+=3});ch.push('Centro')}
+ L.sort((a,b)=>b.s-a.s);
+ const top=L.filter(x=>x.s>0||ch.every(c=>!soft.some(s=>s[2]===c)));
+ const R=(top.length?top:L);
+ return{ids:R.map(x=>x.i.c),chips:ch,txt:R.length?`Separei ${R.length} ${R.length>1?'imóveis':'imóvel'} para "${q}". Os que combinam com mais pedidos aparecem primeiro.`:`Não achei nada exatamente assim na carteira atual. Tente afrouxar o preço ou a região, ou deixe seu contato que a gente procura para você.`};
+}
+
+async function buscarIA(){
+ const q=$('#aiQ').value.trim();if(!q){$('#aiQ').focus();return}
+ const btn=$('#aiSend');btn.disabled=true;btn.innerHTML='<span class="spin"></span>';
+ let r=null,viaIA=false;
+ try{
+  const sp=getSample();const sample=sp?await Promise.race([sp,new Promise(ok=>setTimeout(()=>ok(null),6000))]):null;
+  if(sample){
+   const cat=IMOVEIS.map(i=>({codigo:i.c,situacao:i.m,tipo:i.t,titulo:i.ti,bairro:i.b,cidade:i.ci,regiao:i.r,preco:i.p,area_m2:i.a2?`${i.a}-${i.a2}`:i.a,quartos:i.q2?`${i.q}-${i.q2}`:i.q,vagas:i.v,destaques:i.f}));
+   const prompt=`Você é o assistente de busca do site da imobiliária Magic Island, em Florianópolis. Um cliente escreveu o que procura. Escolha na carteira abaixo os imóveis que atendem ao pedido, do mais ao menos adequado. Respeite limites claros (preço máximo, número mínimo de quartos, tipo, bairro ou região); se nada atender exatamente, sugira os mais próximos e diga isso. Use só códigos da carteira.\n\nCarteira (JSON):\n${JSON.stringify(cat)}\n\nPedido do cliente: """${q}"""\n\nResponda só com JSON: {"codigos":["MI-..."],"filtros":["rótulos curtos do que você entendeu, ex.: 2+ quartos, Até R$ 1 mi, Perto da praia"],"resposta":"uma ou duas frases em português, elegantes e diretas, explicando a seleção"}`;
+   const v=await sample.json(prompt,{modelTier:'quick'});
+   if(v&&Array.isArray(v.codigos)){const ok=new Set(IMOVEIS.map(i=>i.c));r={ids:v.codigos.filter(c=>ok.has(c)),chips:(v.filtros||[]).map(String).slice(0,8),txt:String(v.resposta||'')};viaIA=true}
+  }
+ }catch(e){r=null}
+ if(!r&&/^https?:$/.test(location.protocol)){
+  try{
+   const cat=IMOVEIS.map(i=>({codigo:i.c,situacao:i.m,tipo:i.t,titulo:i.ti,bairro:i.b,cidade:i.ci,regiao:i.r,preco:i.p,area_m2:i.a2?`${i.a}-${i.a2}`:i.a,quartos:i.q2?`${i.q}-${i.q2}`:i.q,vagas:i.v,destaques:i.f}));
+   const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),20000);
+   const resp=await fetch('/api/busca',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pedido:q,carteira:cat}),signal:ctl.signal});
+   clearTimeout(t);
+   if(resp.ok){const v=await resp.json();if(v&&Array.isArray(v.codigos)){const ok=new Set(IMOVEIS.map(i=>i.c));r={ids:v.codigos.filter(c=>ok.has(c)),chips:(v.filtros||[]).map(String).slice(0,8),txt:String(v.resposta||'')};viaIA=true}}
+  }catch(e){r=null}
+ }
+ if(!r)r=local(q);
+ st.ai=r;st.soFav=false;st.bairro='';
+ $('#aiTxt').textContent=r.txt;
+ $('#aiChips').innerHTML=r.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('');
+ $('#aiBox').classList.add('on');
+ btn.disabled=false;btn.innerHTML='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+ render();irPara();
+}
+render();
+}
+</script>
+</body>
+</html>
