@@ -14,5 +14,6 @@ Site público da imobiliária Magic Island (Florianópolis), com busca por filtr
 
 ## Próximos passos
 
-- Carteira: tabela `mi_imoveis` no Supabase (projeto floripa-mil-grau). O site lê de lá e usa a lista embutida se falhar.
-- Contatos do formulário: tabela `mi_contatos` (visitantes só inserem, não leem).
+- Carteira: tabela `imoveis` no projeto Supabase `magic-island`. O site lê de lá e usa a lista embutida se falhar.
+- Contatos do formulário: tabela `contatos` no mesmo projeto (visitantes só inserem, não leem). Veja os contatos no painel do Supabase, em Table Editor.
+- Para cadastrar ou editar imóveis, use o Table Editor do Supabase na tabela `imoveis` (coluna `ativo` esconde um imóvel do site).
