@@ -265,7 +265,6 @@ footer a{color:#e3edf5;text-decoration:none}
    <div class="kick">Contato</div>
    <h2>Vamos encontrar o seu lugar na ilha</h2>
    <p>Deixe seu contato e o que procura. Um corretor da Magic Island responde pelo canal que você preferir.</p>
-   <p style="font-size:13px">Nesta versão de demonstração o formulário ainda não envia para a equipe.</p>
   </div>
   <form class="f" id="cform">
    <div><label for="cNome">Nome</label><input id="cNome" required autocomplete="name"></div>
@@ -309,6 +308,7 @@ const IMOVEIS=[
 {c:'MI-2003',m:'lancamento',t:'Apartamento',ti:'Vista Estreito',b:'Estreito',ci:'Florianópolis',r:'Continente',p:540000,a:42,a2:74,q:1,q2:2,v:1,f:['vista da ponte','bom para investir'],img:'c6',lan:'Entrega nov/2027'},
 {c:'MI-2004',m:'lancamento',t:'Studio',ti:'Lagoa Jardim Studios',b:'Lagoa da Conceição',ci:'Florianópolis',r:'Leste da Ilha',p:650000,a:30,a2:45,q:1,v:0,f:['bom para investir','perto da Lagoa'],img:'c5',lan:'Entrega mar/2028'}
 ];
+const SB='https://jpctwbksvpchwmactund.supabase.co',SBKEY='sb_publishable_6uCRXuBoW8_iZxys2I5tGw_Vcowj2F6';
 const REG=['Norte da Ilha','Leste da Ilha','Sul da Ilha','Centro','Continente'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -325,7 +325,8 @@ const hdr=$('#hdr');const onScroll=()=>hdr.classList.toggle('shadow',scrollY>10)
 
 const quartos=i=>i.q?`${i.q}${i.q2?'–'+i.q2:''} ${(i.q2||i.q)>1?'quartos':'quarto'}`:'';
 const area=i=>`${i.a}${i.a2?'–'+i.a2:''} m²`;
-const foto=(i,alt)=>`<img src="img/${i.img}.jpg" alt="${alt?esc(alt):''}" loading="lazy">`;
+const fotoUrl=i=>{const u=i.foto||`img/${i.img}.jpg`;return /^(https:\/\/|img\/)/.test(u)?u:'img/c1.jpg'};
+const foto=(i,alt)=>`<img src="${esc(fotoUrl(i))}" alt="${alt?esc(alt):''}" loading="lazy">`;
 
 function card(i){
  const f=favs.includes(i.c);
@@ -357,7 +358,7 @@ function render(){
 function limpar(){Object.assign(st,{tipo:'',cidade:'',regiao:'',bairro:'',soFav:false,ai:null});['#fTipo','#fCidade','#fRegiao'].forEach(s=>$(s).value='');$('#aiBox').classList.remove('on');render()}
 const irPara=()=>$('#imoveis').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 
-$('#regs').innerHTML=REG.map(r=>{const bs=[...new Set(IMOVEIS.filter(i=>i.r===r).map(i=>i.b))];return `<div><h3>${esc(r)}</h3>${bs.map(b=>{const n=IMOVEIS.filter(i=>i.b===b).length;return `<button data-b="${esc(b)}">${esc(b)}<span>${n}</span></button>`}).join('')}</div>`}).join('');
+const renderRegs=()=>{$('#regs').innerHTML=REG.map(r=>{const bs=[...new Set(IMOVEIS.filter(i=>i.r===r).map(i=>i.b))];return `<div><h3>${esc(r)}</h3>${bs.map(b=>{const n=IMOVEIS.filter(i=>i.b===b).length;return `<button data-b="${esc(b)}">${esc(b)}<span>${n}</span></button>`}).join('')}</div>`}).join('');};renderRegs();
 
 function abrir(c){
  const i=IMOVEIS.find(x=>x.c===c);if(!i)return;
@@ -388,7 +389,12 @@ $('#favBtn').onclick=()=>{st.soFav=!st.soFav;render();irPara()};
 $('#regs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;limpar();st.bairro=b.dataset.b;st.modo=IMOVEIS.some(i=>i.b===st.bairro&&i.m==='pronto')?'pronto':'lancamento';render();irPara()});
 $('#iaBtn').onclick=()=>{$('#topo').scrollIntoView();$('#aiQ').focus()};
 $$('[data-assunto]').forEach(a=>a.addEventListener('click',()=>{$('#cAss').value=a.dataset.assunto}));
-$('#cform').addEventListener('submit',e=>{e.preventDefault();const o=$('#cOk');o.style.display='block';o.textContent=`Obrigado, ${$('#cNome').value.split(' ')[0]}! Nesta versão de demonstração a mensagem não é enviada de verdade. No site final ela chega direto para a equipe.`});
+$('#cform').addEventListener('submit',async e=>{e.preventDefault();const o=$('#cOk'),b=e.target.querySelector('button');b.disabled=true;
+ const nome=$('#cNome').value.trim(),msg=$('#cMsg').value.trim(),cod=(msg.match(/MI-\d{4}/)||[])[0];
+ let ok=false;
+ try{const r=await fetch(`${SB}/rest/v1/mi_contatos`,{method:'POST',headers:{apikey:SBKEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome,whatsapp:$('#cTel').value.trim(),assunto:$('#cAss').value,mensagem:msg||null,imovel_codigo:IMOVEIS.some(i=>i.c===cod)?cod:null})});ok=r.ok}catch(_){}
+ o.style.display='block';o.textContent=ok?`Obrigado, ${nome.split(' ')[0]}! Recebemos sua mensagem e um corretor vai falar com você em breve.`:'Não conseguimos enviar agora. Tente de novo em instantes.';
+ if(ok)e.target.reset();b.disabled=false});
 
 /* IA */
 $('#aiQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();buscarIA()}});
@@ -452,6 +458,20 @@ async function buscarIA(){
  render();irPara();
 }
 render();
+
+/* carteira do Supabase */
+async function carregarCarteira(){
+ try{
+  const r=await fetch(`${SB}/rest/v1/mi_imoveis?select=*&ativo=eq.true&order=codigo`,{headers:{apikey:SBKEY}});
+  if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
+  const L=rows.map(x=>({c:String(x.codigo),m:x.situacao==='lancamento'?'lancamento':'pronto',t:String(x.tipo),ti:String(x.titulo),b:String(x.bairro),ci:String(x.cidade),r:String(x.regiao),p:Number(x.preco),a:Number(x.area_min),a2:x.area_max?Number(x.area_max):undefined,q:Number(x.quartos_min)||0,q2:x.quartos_max?Number(x.quartos_max):undefined,v:Number(x.vagas)||0,f:Array.isArray(x.destaques)?x.destaques.map(String):[],lan:x.entrega?String(x.entrega):'Lançamento',foto:x.foto_url?String(x.foto_url):''}));
+  IMOVEIS.splice(0,IMOVEIS.length,...L);
+  [['#fTipo','Todos os tipos',uniq('t')],['#fCidade','Todas as cidades',uniq('ci')]].forEach(([sel,first,arr])=>{const v=$(sel).value;$(sel).innerHTML=`<option value="">${first}</option>`;fill($(sel),arr);$(sel).value=arr.includes(v)?v:''});
+  BA.splice(0,BA.length,...uniq('b'));
+  renderRegs();render();
+ }catch(_){}
+}
+if(/^https?:$/.test(location.protocol))carregarCarteira();
 }
 </script>
 </body>
