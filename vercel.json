@@ -1,0 +1,13 @@
+{
+  "rewrites": [
+    { "source": "/imovel/:codigo", "destination": "/api/pagina?codigo=:codigo" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
+  ],
+  "functions": {
+    "api/pagina.js": { "includeFiles": "index.html" },
+    "api/sitemap.js": { "includeFiles": "index.html" }
+  },
+  "headers": [
+    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }] }
+  ]
+}

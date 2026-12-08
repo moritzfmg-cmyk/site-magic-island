@@ -3,8 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Magic Island Imóveis</title>
-<meta name="claude:search" content="Site de imobiliária em Florianópolis com busca de imóveis. A pessoa filtra por imóveis prontos ou lançamentos, tipo, cidade e região num cartão de busca, ou descreve o que procura na barra Modo IA, e vê cartões de imóveis com foto, favoritos e detalhes. Visual elegante em azul-oceano e creme, foto aérea da Beira-Mar no topo, títulos em serifa, seções de bairros sobre a foto da ponte, serviços e contato.">
+<title>Magic Island Imóveis | Imobiliária em Florianópolis</title>
+<meta name="claude:search" content="Site de imobiliária em Florianópolis com busca de imóveis. A pessoa filtra imóveis prontos ou lançamentos, vê os resultados em lista ou no mapa, abre a página de cada imóvel com fotos, mapa e botão de WhatsApp, faz um quiz do imóvel ideal ou descreve o que procura na barra Modo IA. Visual elegante em azul-oceano e creme, foto aérea da Beira-Mar no topo, títulos em serifa.">
+<script>/* no site de verdade (Vercel) as páginas de imóvel ficam em /imovel/CODIGO; a base mantém fotos e arquivos no lugar */
+if(/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname))document.write('<base href="/">');</script>
+<!--SEO-->
+<meta name="description" content="Imobiliária em Florianópolis e região. Apartamentos, casas, coberturas e lançamentos em Jurerê, Lagoa, Campeche, Centro e mais. Busca com IA, mapa e atendimento pelo WhatsApp.">
+<link rel="canonical" href="https://site-magic-island.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Magic Island Imóveis">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Magic Island Imóveis | Imóveis à altura da Ilha da Magia">
+<meta property="og:description" content="Apartamentos, casas e lançamentos em Florianópolis e região, com quem conhece cada bairro da ilha.">
+<meta property="og:url" content="https://site-magic-island.vercel.app/">
+<meta property="og:image" content="https://site-magic-island.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Magic Island Imóveis","url":"https://site-magic-island.vercel.app/","logo":"https://site-magic-island.vercel.app/logo.png","image":"https://site-magic-island.vercel.app/img/og.jpg","areaServed":["Florianópolis","São José","Palhoça"],"address":{"@type":"PostalAddress","addressLocality":"Florianópolis","addressRegion":"SC","addressCountry":"BR"}}</script>
+<!--/SEO-->
+<meta name="theme-color" content="#0E2F4F">
+<link rel="icon" type="image/png" href="simbolo.png">
+<link rel="preload" as="image" href="img/hero-m.webp" type="image/webp" media="(max-width:700px)">
+<link rel="preload" as="image" href="img/hero.webp" type="image/webp" media="(min-width:701px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +74,8 @@ nav.main a:hover{background:var(--tint)}
 @media(max-width:560px){.hbtn span{display:none}.hbtn{padding:0 12px}.logo img{height:38px}}
 
 /* hero */
-.hero{position:relative;color:#fff;background:#0E2F4F url(img/hero.jpg) center 40%/cover no-repeat}
+.hero{position:relative;color:#fff;background:#0E2F4F url(img/hero.jpg) center 40%/cover no-repeat;background-image:image-set(url(img/hero.webp) type("image/webp"),url(img/hero.jpg) type("image/jpeg"))}
+@media(max-width:700px){.hero{background-image:url(img/hero-m.jpg);background-image:image-set(url(img/hero-m.webp) type("image/webp"),url(img/hero-m.jpg) type("image/jpeg"))}}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,34,56,.88) 0%,rgba(10,34,56,.62) 45%,rgba(10,34,56,.35) 100%)}
 .hero .in{position:relative;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(36px,5vw,72px) max(5vw,16px);max-width:1320px;margin:0 auto}
 .pitch .kick{color:#e3edf5}
@@ -95,8 +116,8 @@ nav.main a:hover{background:var(--tint)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(14,47,79,.14)}
 .ph{position:relative;aspect-ratio:16/11;overflow:hidden;background:#cdd7e0}
-.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
-.card:hover .ph>img{transform:scale(1.05)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.card:hover .ph img{transform:scale(1.05)}
 .badge{position:absolute;left:12px;top:12px;background:rgba(251,248,241,.96);color:var(--oc);font-weight:600;font-size:13px;border-radius:99px;padding:4px 11px}
 .badge.l{background:var(--oc);color:var(--areia)}
 .ilus{position:absolute;left:12px;bottom:10px;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
@@ -112,7 +133,8 @@ nav.main a:hover{background:var(--tint)}
 .note{margin-top:22px;font-size:13px;color:var(--soft)}
 
 /* bairros */
-.ponte{position:relative;color:#fff;background:#0E2F4F url(img/ponte.jpg) center/cover no-repeat}
+.ponte{position:relative;color:#fff;background:#0E2F4F center/cover no-repeat}
+.ponte.vis{background-image:url(img/ponte.jpg);background-image:image-set(url(img/ponte.webp) type("image/webp"),url(img/ponte.jpg) type("image/jpeg"))}
 .ponte::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,34,56,.55),rgba(10,34,56,.85))}
 .ponte .wrap{position:relative}
 .ponte p{color:#e3edf5;font-size:18px;max-width:36em}
@@ -133,7 +155,8 @@ nav.main a:hover{background:var(--tint)}
 .sv .ic{width:46px;height:46px;border-radius:14px;background:var(--areia);color:var(--oc);display:grid;place-items:center}
 
 /* contato */
-.contato{position:relative;color:#fff;background:#0E2F4F url(img/centro.jpg) center/cover no-repeat}
+.contato{position:relative;color:#fff;background:#0E2F4F center/cover no-repeat}
+.contato.vis{background-image:url(img/centro.jpg);background-image:image-set(url(img/centro.webp) type("image/webp"),url(img/centro.jpg) type("image/jpeg"))}
 .contato::before{content:"";position:absolute;inset:0;background:rgba(10,34,56,.88)}
 .cgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .cgrid p{color:#dce7f0;font-size:17px}
@@ -221,7 +244,8 @@ form.f .dd-p{top:calc(100% + 6px)}
 
 /* quiz */
 .quiz{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(14,47,79,.25)}
-.qside{position:relative;color:#fff;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:flex-end;min-height:520px;background:#0E2F4F url(img/c3.jpg) center/cover no-repeat}
+.qside{position:relative;color:#fff;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:flex-end;min-height:520px;background:#0E2F4F center/cover no-repeat}
+.qside.vis{background-image:url(img/c3.jpg);background-image:image-set(url(img/c3.webp) type("image/webp"),url(img/c3.jpg) type("image/jpeg"))}
 .qside::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,34,56,.15) 0%,rgba(10,34,56,.55) 45%,rgba(10,34,56,.92) 100%)}
 .qside>*{position:relative}
 .qside .kick{color:var(--areia)}
@@ -262,6 +286,108 @@ form.f .dd-p{top:calc(100% + 6px)}
 @media(max-width:520px){.qopts{grid-template-columns:minmax(0,1fr)}.qo{min-height:0}}
 .pill.hl{background:var(--areia);color:var(--oc);border-color:var(--areia)}
 .pill.hl:hover{background:#fff}
+/* cartão como link */
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.card{position:relative}
+.card .heart,.card .cwa{z-index:2}
+.card:focus-within{box-shadow:0 0 0 3px var(--mar)}
+.card h3 a:focus-visible{outline:none}
+.pr{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}
+.pr .price{margin:0;padding:0}
+.cwa{position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:#e9f9ef;color:#128C4A;display:grid;place-items:center;text-decoration:none;transition:background .2s}
+.cwa:hover{background:#25D366;color:#fff}
+.cwa svg{width:22px;height:22px}
+
+/* lista ou mapa */
+.vt{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.vt button{border:0;background:none;border-radius:999px;min-height:36px;padding:0 14px;font-size:14.5px;font-weight:600;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.vt button[aria-pressed=true]{background:var(--oc);color:#fff}
+.mapa{height:min(620px,72vh);border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--tint);position:relative;z-index:0}
+.mapa[hidden],.grid[hidden]{display:none}
+.mapa .carregando{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+.pin{background:var(--oc);color:#fff;font:600 13px/1 Sora,Inter,sans-serif;padding:7px 10px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 16px rgba(14,47,79,.35);border:2px solid #fff;transform:translate(-50%,-100%);position:absolute;left:0;top:0;cursor:pointer;transition:background .15s}
+.pin::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-top-color:#fff;border-bottom:0}
+.pin.l{background:#1F6FA8}
+.pin:hover,.pin.on{background:var(--areia);color:var(--oc)}
+.leaflet-popup-content-wrapper{border-radius:16px!important;padding:0!important;overflow:hidden}
+.leaflet-popup-content{margin:0!important;width:240px!important;font:400 14px/1.4 Inter,system-ui,sans-serif}
+.pop img{display:block;width:100%;height:130px;object-fit:cover}
+.pop div{padding:10px 12px 12px}
+.pop small{color:#3b5470}.pop b{display:block;font:600 15px/1.3 Sora,Inter,sans-serif;color:#0E2F4F;margin:2px 0 4px}
+.pop a{font-weight:600;color:#1F6FA8;text-decoration:none}
+.pop em{display:block;font-style:normal;font:600 15px Sora,Inter,sans-serif;color:#0E2F4F;margin-bottom:6px}
+
+/* página do imóvel */
+.pg{padding:clamp(20px,3vw,36px) max(5vw,16px) clamp(48px,6vw,88px)}
+.pg[hidden],#home[hidden]{display:none}
+.trilha{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;color:var(--soft);margin-bottom:18px}
+.trilha a{color:var(--link);font-weight:600;text-decoration:none}
+.gal{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/7;background:#cdd7e0;margin-bottom:clamp(22px,3vw,36px)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .badge{left:18px;top:18px;font-size:14px;padding:6px 14px}
+.gal .ilus{left:18px;bottom:14px;font-size:12px}
+.gal .heart{right:16px;top:16px}
+.pgg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(24px,4vw,56px);align-items:start}
+.pg h1{font-size:clamp(38px,4.6vw,60px);margin:8px 0 8px}
+.pg .loc2{font-size:17px;color:var(--soft)}
+.fic{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:26px 0}
+.fic div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.fic small{display:block;color:var(--soft);font-size:13px}
+.fic b{font:600 18px Sora,Inter,sans-serif;white-space:nowrap}
+.pg h2.sub{font-size:clamp(28px,3vw,36px);margin:34px 0 12px}
+.pg .txt{font-size:17px;max-width:62ch}
+.dest{display:flex;flex-wrap:wrap;gap:8px}
+.dest span{display:inline-flex;align-items:center;gap:8px;background:var(--tint);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px}
+.dest span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mar)}
+.pmapa{height:340px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--tint);position:relative;z-index:0}
+.pmapa+p{font-size:13px;color:var(--soft);margin:8px 0 0}
+.side{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 30px 60px -36px rgba(14,47,79,.4)}
+.side .price{font-size:32px;padding:0;margin:0 0 4px}
+.side .cod{font-size:14px;color:var(--soft);margin-bottom:18px}
+.bwa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:999px;background:#25D366;color:#fff;font:600 16px Sora,Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.bwa:hover{background:#1ebe5a}
+.bwa svg{width:22px;height:22px}
+.side .ou{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;margin:18px 0 12px}
+.side .ou::before,.side .ou::after{content:"";flex:1;height:1px;background:var(--line)}
+.side form{display:grid;gap:10px}
+.side input{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;font-size:16px}
+.side label{font-size:13px;color:var(--soft)}
+.side .btn{width:100%}
+.side .ok{margin-top:4px}
+.shr{display:flex;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.shr button,.shr a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+.shr button:hover,.shr a:hover{border-color:var(--oc)}
+.sim{margin-top:clamp(40px,6vw,72px)}
+.sim h2{margin-bottom:22px}
+.nf{text-align:center;padding:80px 16px}
+@media(max-width:960px){.pgg{grid-template-columns:minmax(0,1fr)}.side{position:static}.gal{aspect-ratio:16/10}}
+
+.mbar{display:none}
+@media(max-width:960px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;align-items:center;gap:12px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(14,47,79,.12)}
+.mbar .price{font-size:19px;margin:0;padding:0;flex:1}.mbar .bwa{width:auto;padding:0 20px;min-height:48px;font-size:15px}
+body.empg .wa{display:none}body.empg footer{padding-bottom:110px}}
+/* galeria de fotos */
+.gal{aspect-ratio:auto}
+.gsc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:16/7}
+.gsc::-webkit-scrollbar{display:none}
+.gsc>figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative;min-width:0}
+.gsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--oc);font-size:22px;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.gnav.ant{left:16px}.gnav.prox{right:16px}
+.gnav:disabled{opacity:0;pointer-events:none}
+.gcont{position:absolute;right:18px;bottom:14px;z-index:3;background:rgba(10,34,56,.75);color:#fff;font-size:13px;font-weight:600;border-radius:99px;padding:4px 12px}
+.gth{display:flex;gap:10px;overflow-x:auto;margin:-14px 0 clamp(22px,3vw,36px);padding:4px 2px}
+.gth button{flex:0 0 112px;height:76px;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#cdd7e0;opacity:.7;transition:opacity .2s,border-color .2s;position:relative}
+.gth button img{width:100%;height:100%;object-fit:cover;display:block;position:static}
+.gth button[aria-current=true]{border-color:var(--oc);opacity:1}
+.gth button:hover{opacity:1}
+@media(max-width:960px){.gsc{aspect-ratio:4/3}.gth button{flex-basis:84px;height:60px}}
+/* whatsapp */
+.wa{transition:transform .2s}.wa:hover{transform:scale(1.06)}
+.wa .tip{position:absolute;right:68px;top:50%;transform:translateY(-50%);background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap;padding:8px 14px;border-radius:99px;box-shadow:0 8px 20px rgba(0,0,0,.15);opacity:0;pointer-events:none;transition:opacity .2s}
+.wa:hover .tip,.wa:focus-visible .tip{opacity:1}
+@media(max-width:560px){.wa .tip{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -282,6 +408,7 @@ form.f .dd-p{top:calc(100% + 6px)}
  </div>
 </header>
 
+<div id="home">
 <section class="hero" id="topo">
  <div class="in">
   <div>
@@ -323,7 +450,7 @@ form.f .dd-p{top:calc(100% + 6px)}
 <section class="band" id="quiz">
  <div class="wrap">
   <div class="quiz">
-   <div class="qside">
+   <div class="qside lazybg">
     <div class="kick">Quiz Magic Island</div>
     <h2>Qual imóvel <em>combina com você?</em></h2>
     <p>Cinco perguntas rápidas sobre o seu momento e o seu jeito de viver a ilha. No fim, indicamos os imóveis da nossa carteira que mais têm a ver com você.</p>
@@ -351,14 +478,16 @@ form.f .dd-p{top:calc(100% + 6px)}
    <div class="opw" id="opW"><button type="button" class="opb" id="opB" aria-haspopup="true" aria-expanded="false" aria-controls="opP">Opcionais <span class="k" id="opK" hidden></span><svg class="dd-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="opp" id="opP" role="group" aria-label="Opcionais"><h4>O que não pode faltar?</h4><div class="opg" id="opG"></div><div class="opf"><button type="button" class="clear" id="opClr">Limpar</button><button type="button" class="btn pri" id="opOk">Ver imóveis</button></div></div></div>
    <span class="sp"></span>
+   <div class="vt" role="group" aria-label="Ver em"><button type="button" id="vLista" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Lista</button><button type="button" id="vMapa" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg>Mapa</button></div>
    <div class="sortw"><select id="sort" aria-label="Ordenar"><option value="rel">Mais relevantes</option><option value="pa">Menor preço</option><option value="pd">Maior preço</option><option value="ad">Maior área</option></select></div>
   </div>
   <div class="grid" id="grid"></div>
+  <div class="mapa" id="mapa" hidden aria-label="Mapa dos imóveis"></div>
   <p class="note">Imóveis de exemplo nesta primeira versão. As fotos dos cartões são recortes das imagens aéreas de Florianópolis e servem só como ilustração.</p>
  </div>
 </section>
 
-<section class="band ponte" id="bairros">
+<section class="band ponte lazybg" id="bairros">
  <div class="wrap">
   <div class="kick">Bairros</div>
   <h2>Procure pelo bairro</h2>
@@ -381,7 +510,7 @@ form.f .dd-p{top:calc(100% + 6px)}
  </div>
 </section>
 
-<section class="band contato" id="contato">
+<section class="band contato lazybg" id="contato">
  <div class="wrap cgrid">
   <div>
    <div class="kick">Contato</div>
@@ -398,6 +527,9 @@ form.f .dd-p{top:calc(100% + 6px)}
   </form>
  </div>
 </section>
+</div>
+
+<main class="pg" id="pg" hidden aria-live="polite"><!--PG--></main>
 
 <footer>
  <div class="wrap">
@@ -406,9 +538,8 @@ form.f .dd-p{top:calc(100% + 6px)}
  </div>
 </footer>
 
-<a class="wa" href="#contato" aria-label="Fale com a gente"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+<a class="wa" id="waF" href="#contato" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg><span class="tip">Fale com um corretor</span></a>
 
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="md" id="md"></div></div>
 
 <script>
 {
@@ -431,6 +562,21 @@ const IMOVEIS=[
 {c:'MI-2004',m:'lancamento',t:'Studio',ti:'Lagoa Jardim Studios',b:'Lagoa da Conceição',ci:'Florianópolis',r:'Leste da Ilha',p:650000,a:30,a2:45,q:1,v:0,f:['bom para investir','perto da Lagoa'],img:'c5',lan:'Entrega mar/2028'}
 ];
 const SB='https://vvrshrqqkofdwsflpcac.supabase.co',SBKEY='sb_publishable_KPZWZr3WhIJkBHuY_hhMTA_BO7uwwXD';
+/* ===== CONFIGURAÇÃO =====
+   WHATS: número do WhatsApp da Magic Island só com dígitos, com 55 e DDD (ex.: '5548999990000').
+   Enquanto estiver vazio, os botões abrem o WhatsApp com a mensagem pronta e a pessoa escolhe o contato. */
+const WHATS='';
+const SITE='https://site-magic-island.vercel.app';
+/* coordenadas aproximadas do centro de cada bairro (o mapa mostra a região, não o endereço exato) */
+const GEO={'Jurerê Internacional':[-27.4392,-48.4985],'Jurerê':[-27.4412,-48.4880],'Canasvieiras':[-27.4300,-48.4580],'Ingleses':[-27.4365,-48.3965],'Santo Antônio de Lisboa':[-27.5075,-48.5195],'Cacupé':[-27.5360,-48.5250],'Lagoa da Conceição':[-27.6010,-48.4735],'Barra da Lagoa':[-27.5750,-48.4250],'Campeche':[-27.6775,-48.4850],'Rio Tavares':[-27.6450,-48.4800],'Ribeirão da Ilha':[-27.7120,-48.5620],'Armação':[-27.7480,-48.5050],'Centro':[-27.5955,-48.5490],'Agronômica':[-27.5790,-48.5385],'Itacorubi':[-27.5830,-48.5040],'Trindade':[-27.5885,-48.5225],'Córrego Grande':[-27.5970,-48.5095],'Santa Mônica':[-27.5905,-48.5105],'João Paulo':[-27.5655,-48.5195],'Estreito':[-27.5925,-48.5790],'Coqueiros':[-27.6050,-48.5800],'Capoeiras':[-27.5950,-48.5950],'Abraão':[-27.6010,-48.5900],'Kobrasol':[-27.5945,-48.6165],'Campinas':[-27.5985,-48.6150],'Barreiros':[-27.5760,-48.6200],'Pedra Branca':[-27.6285,-48.6830]};
+const GEO_CID={'Florianópolis':[-27.5954,-48.5480],'São José':[-27.6136,-48.6366],'Palhoça':[-27.6453,-48.6678],'Biguaçu':[-27.4942,-48.6556]};
+const hashN=t=>{let h=0;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
+const coord=i=>{if(Number.isFinite(i.la)&&Number.isFinite(i.lo)&&i.la&&i.lo)return[i.la,i.lo];const c=GEO[i.b]||GEO_CID[i.ci]||GEO_CID['Florianópolis'];const h=hashN(i.c);return[c[0]+((h%1000)/1000-.5)*.006,c[1]+((Math.floor(h/1000)%1000)/1000-.5)*.006]};
+const PATHS=/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname);
+const urlImovel=c=>PATHS?`/imovel/${encodeURIComponent(c)}`:`#imovel-${c}`;
+const urlAbs=c=>`${SITE}/imovel/${encodeURIComponent(c)}`;
+const waLink=t=>`https://wa.me/${WHATS}?text=${encodeURIComponent(t)}`;
+const WA_SVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>';
 const REG=['Norte da Ilha','Leste da Ilha','Sul da Ilha','Centro','Continente'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -441,6 +587,7 @@ const fill=(sel,arr)=>sel.insertAdjacentHTML('beforeend',arr.map(v=>`<option>${e
 fill($('#fTipo'),uniq('t'));fill($('#fCidade'),uniq('ci'));fill($('#fRegiao'),REG);
 
 let favs=[];try{favs=JSON.parse(localStorage.getItem('mi-favs')||'[]')}catch(e){}
+let vista='lista',LISTA=[];
 const st={modo:'pronto',tipo:'',cidade:'',regiao:'',bairro:'',soFav:false,ai:null,qmin:0,pmax:0,ops:[]};
 const OPC=[['Piscina',/piscina/],['Vista para o mar',/vista mar|frente mar/],['Perto da praia',/praia|frente mar/],['Aceita pet',/pet/],['Varanda ou churrasqueira',/varanda|churrasqueira/],['Mobiliado',/mobiliado/],['Jardim ou quintal',/jardim|quintal|area verde/],['Terraço ou rooftop',/terraco|rooftop/],['Home office',/home office/],['Condomínio',/condominio/],['Bom para investir',/investir/]];
 const temOp=(i,n)=>{const o=OPC.find(x=>x[0]===n);return o&&o[1].test(norm(i.f.join(' ')))};
@@ -511,17 +658,22 @@ const hdr=$('#hdr');const onScroll=()=>hdr.classList.toggle('shadow',scrollY>10)
 
 const quartos=i=>i.q?`${i.q}${i.q2?'–'+i.q2:''} ${(i.q2||i.q)>1?'quartos':'quarto'}`:'';
 const area=i=>`${i.a}${i.a2?'–'+i.a2:''} m²`;
-const fotoUrl=i=>{const u=i.foto||`img/${i.img}.jpg`;return /^(https:\/\/|img\/)/.test(u)?u:'img/c1.jpg'};
-const foto=(i,alt)=>`<img src="${esc(fotoUrl(i))}" alt="${alt?esc(alt):''}" loading="lazy">`;
+const fotoUrl=i=>{const u=i.foto||(i.img?`img/${i.img}.jpg`:'img/c1.jpg');return /^(https:\/\/|img\/)/.test(u)?u:'img/c1.jpg'};
+const foto=(i,alt,eager)=>{const u=fotoUrl(i),img=`<img src="${esc(u)}" alt="${alt?esc(alt):''}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;return /^img\/.*\.jpg$/.test(u)?`<picture><source srcset="${esc(u.replace(/\.jpg$/,'.webp'))}" type="image/webp">${img}</picture>`:img};
+const POOL=['c1','c2','c3','c4','c5','c6','c8','ponte','centro'];
+/* fotos do imóvel: coluna fotos (lista de links) no Supabase; sem ela, usa fotos ilustrativas */
+const fotosDe=i=>{const f=(i.fotos||[]).filter(u=>/^https:\/\//.test(u));if(f.length)return[...new Set([fotoUrl(i),...f])];const h=hashN(i.c),base=fotoUrl(i),o=POOL.map(x=>`img/${x}.jpg`).filter(u=>u!==base);const r=[];for(let k=0;k<5;k++)r.push(o.splice((h>>k)%o.length,1)[0]);return[base,...r]};
+const imgTag=(u,alt,eager)=>{const img=`<img src="${esc(u)}" alt="${esc(alt||'')}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;return /^img\/.*\.jpg$/.test(u)?`<picture><source srcset="${esc(u.replace(/\.jpg$/,'.webp'))}" type="image/webp">${img}</picture>`:img};
+const msgInteresse=i=>`Olá! Tenho interesse no imóvel ${i.c} (${i.ti}, ${i.b}). ${urlAbs(i.c)}`;
 
 function card(i){
  const f=favs.includes(i.c);
- return `<article class="card" data-c="${i.c}" tabindex="0" aria-label="${esc(i.ti)}">
+ return `<article class="card" data-c="${esc(i.c)}">
  <div class="ph">${foto(i)}<span class="badge ${i.m==='lancamento'?'l':''}">${i.m==='lancamento'?esc(i.lan):esc(i.t)}</span><span class="ilus">Imagem ilustrativa</span>
- <button class="heart" data-fav="${i.c}" aria-pressed="${f}" aria-label="Favoritar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></button></div>
- <div class="cb"><div class="loc"><span>${esc(i.b)}, ${esc(i.ci)}</span><span>${i.c}</span></div><h3>${esc(i.ti)}</h3>
+ <button class="heart" data-fav="${esc(i.c)}" aria-pressed="${f}" aria-label="Favoritar ${esc(i.ti)}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></button></div>
+ <div class="cb"><div class="loc"><span>${esc(i.b)}, ${esc(i.ci)}</span><span>${esc(i.c)}</span></div><h3><a href="${urlImovel(i.c)}" data-imovel="${esc(i.c)}">${esc(i.ti)}</a></h3>
  <div class="specs"><span>${area(i)}</span>${i.q?`<span>${quartos(i)}</span>`:''}${i.v?`<span>${i.v} ${i.v>1?'vagas':'vaga'}</span>`:''}</div>
- <div class="price">${i.m==='lancamento'?'<small>a partir de</small>':''}${brl(i.p)}</div></div></article>`;
+ <div class="pr"><div class="price">${i.m==='lancamento'?'<small>a partir de</small>':''}${brl(i.p)}</div><a class="cwa" href="${esc(waLink(msgInteresse(i)))}" target="_blank" rel="noopener" aria-label="Tenho interesse no ${esc(i.c)} pelo WhatsApp" title="Tenho interesse (WhatsApp)">${WA_SVG}</a></div></div></article>`;
 }
 
 const extra=i=>(!st.qmin||(i.q2||i.q)>=st.qmin)&&(!st.pmax||i.p<=st.pmax)&&st.ops.every(n=>temOp(i,n));
@@ -543,6 +695,7 @@ function render(){
  $('#fpB').classList.toggle('on',!!st.bairro);$('#fpQ').classList.toggle('on',!!st.qmin);$('#fpP').classList.toggle('on',!!st.pmax);
  $('#opW').classList.toggle('on',st.ops.length>0);$('#opK').hidden=!st.ops.length;$('#opK').textContent=st.ops.length;
  $('#fChips').innerHTML=(st.ai?'':ch.map(c=>`<span class="chip">${esc(c)}</span>`).join(''))+(filtrado?'<button class="clear" id="clr" type="button">Limpar busca</button>':'');
+ LISTA=L;if(vista==='mapa')desenhaMapa();
  $('#grid').innerHTML=L.length?L.map(card).join(''):`<div class="empty"><h3>Nada com esses filtros, por enquanto</h3><p class="muted">Tente outra região ou descreva o que procura na busca com IA. Se preferir, deixe seu contato e a gente avisa quando entrar algo assim.</p></div>`;
  $('#favN').textContent=favs.length;$('#favBtn').setAttribute('aria-pressed',st.soFav);
  $$('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===st.modo));
@@ -553,26 +706,12 @@ const irPara=()=>$('#imoveis').scrollIntoView({behavior:matchMedia('(prefers-red
 
 const renderRegs=()=>{$('#regs').innerHTML=REG.map(r=>{const bs=[...new Set(IMOVEIS.filter(i=>i.r===r).map(i=>i.b))];return `<div><h3>${esc(r)}</h3>${bs.map(b=>{const n=IMOVEIS.filter(i=>i.b===b).length;return `<button data-b="${esc(b)}">${esc(b)}<span>${n}</span></button>`}).join('')}</div>`}).join('');};renderRegs();
 
-function abrir(c){
- const i=IMOVEIS.find(x=>x.c===c);if(!i)return;
- $('#md').innerHTML=`<button class="x" id="mx" aria-label="Fechar">×</button><div class="ph">${foto(i,i.ti)}<span class="ilus">Imagem ilustrativa</span></div><div class="bd"><div class="muted small">${i.c} · ${i.m==='lancamento'?esc(i.lan):'Pronto para morar'}</div><h2 id="mT">${esc(i.ti)}</h2><div class="muted">${esc(i.b)}, ${esc(i.ci)} · ${esc(i.r)}</div>
- <div class="feat"><span class="chip">${i.t}</span><span class="chip">${area(i)}</span>${i.q?`<span class="chip">${quartos(i)}</span>`:''}${i.v?`<span class="chip">${i.v} ${i.v>1?'vagas':'vaga'}</span>`:''}${i.f.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
- <div class="price" style="font-size:28px;border:0;padding:0">${i.m==='lancamento'?'<small>a partir de</small>':''}${brl(i.p)}</div>
- <p class="muted">Descrição completa, galeria de fotos e planta entram aqui quando a carteira real for cadastrada.</p>
- <a class="btn pri" href="#contato" id="mInt">Tenho interesse</a></div>`;
- $('#ov').classList.add('on');$('#mx').focus();
- $('#mx').onclick=fechar;$('#mInt').onclick=()=>{fechar();$('#cMsg').value=`Tenho interesse no imóvel ${i.c} (${i.ti}, ${i.b}).`};
-}
-function fechar(){$('#ov').classList.remove('on')}
-$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')fechar()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')fechar()});
+const abrir=c=>irImovel(c);
 
-$('#grid').addEventListener('click',e=>{
+document.addEventListener('click',e=>{
  const h=e.target.closest('[data-fav]');
- if(h){e.stopPropagation();const c=h.dataset.fav;favs=favs.includes(c)?favs.filter(x=>x!==c):[...favs,c];try{localStorage.setItem('mi-favs',JSON.stringify(favs))}catch(_){}render();return}
- const k=e.target.closest('.card');if(k)abrir(k.dataset.c);
+ if(h){e.stopPropagation();const c=h.dataset.fav;favs=favs.includes(c)?favs.filter(x=>x!==c):[...favs,c];try{localStorage.setItem('mi-favs',JSON.stringify(favs))}catch(_){}render();$$(`[data-fav="${c}"]`).forEach(x=>x.setAttribute('aria-pressed',favs.includes(c)));return}
 });
-$('#grid').addEventListener('keydown',e=>{const k=e.target.closest('.card');if(k&&e.key==='Enter'&&e.target===k)abrir(k.dataset.c)});
 document.addEventListener('click',e=>{if(e.target.id==='clr')limpar()});
 $$('.seg button').forEach(b=>b.onclick=()=>{st.modo=b.dataset.tab;st.ai=null;st.soFav=false;st.bairro='';$('#aiBox').classList.remove('on');render()});
 $$('nav.main a[data-modo]').forEach(a=>a.onclick=()=>{limpar();st.modo=a.dataset.modo;render()});
@@ -582,10 +721,16 @@ $('#favBtn').onclick=()=>{st.soFav=!st.soFav;render();irPara()};
 $('#regs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;limpar();st.bairro=b.dataset.b;st.modo=IMOVEIS.some(i=>i.b===st.bairro&&i.m==='pronto')?'pronto':'lancamento';render();irPara()});
 $('#iaBtn').onclick=()=>{$('#topo').scrollIntoView();$('#aiQ').focus()};
 $$('[data-assunto]').forEach(a=>a.addEventListener('click',()=>{$('#cAss').value=a.dataset.assunto}));
+async function salvarContato(d){
+ const env=x=>fetch(`${SB}/rest/v1/contatos`,{method:'POST',headers:{apikey:SBKEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(x)}).then(r=>r.ok).catch(()=>false);
+ let ok=await env(d);
+ if(!ok&&d.imovel_codigo){ok=await env({...d,imovel_codigo:null,mensagem:`[${d.imovel_codigo}] ${d.mensagem||''}`.trim()})}
+ return ok;
+}
 $('#cform').addEventListener('submit',async e=>{e.preventDefault();const o=$('#cOk'),b=e.target.querySelector('button');b.disabled=true;
  const nome=$('#cNome').value.trim(),msg=$('#cMsg').value.trim(),cod=(msg.match(/MI-\d{4}/)||[])[0];
  let ok=false;
- try{const r=await fetch(`${SB}/rest/v1/contatos`,{method:'POST',headers:{apikey:SBKEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nome,whatsapp:$('#cTel').value.trim(),assunto:$('#cAss').value,mensagem:msg||null,imovel_codigo:IMOVEIS.some(i=>i.c===cod)?cod:null})});ok=r.ok}catch(_){}
+ ok=await salvarContato({nome,whatsapp:$('#cTel').value.trim(),assunto:$('#cAss').value,mensagem:msg||null,imovel_codigo:IMOVEIS.some(i=>i.c===cod)?cod:null});
  o.style.display='block';o.textContent=ok?`Obrigado, ${nome.split(' ')[0]}! Recebemos sua mensagem e um corretor vai falar com você em breve.`:'Não conseguimos enviar agora. Tente de novo em instantes.';
  if(ok)e.target.reset();b.disabled=false});
 
@@ -717,18 +862,138 @@ async function buscarIA(){
  btn.disabled=false;btn.innerHTML='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
  render();irPara();
 }
+/* ===== lista ou mapa ===== */
+let LP=null,MAPA=null,CAMADA=null,PMAPA=null;
+const leaflet=()=>LP||(LP=new Promise((ok,er)=>{
+ const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';document.head.appendChild(c);
+ const j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';j.onload=()=>ok(window.L);j.onerror=()=>{LP=null;er()};document.head.appendChild(j);
+}));
+const tiles=Lf=>Lf.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',subdomains:'abcd',maxZoom:19});
+const curto=p=>p>=1e6?`R$ ${(p/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})} mi`:`R$ ${Math.round(p/1e3)} mil`;
+const pinIcon=(Lf,i)=>Lf.divIcon({className:'',html:`<div class="pin ${i.m==='lancamento'?'l':''}">${curto(i.p)}</div>`,iconSize:[0,0]});
+const semMapa=box=>{box.innerHTML='<div class="carregando">Não foi possível carregar o mapa agora.</div>'};
+async function desenhaMapa(){
+ const box=$('#mapa');let Lf;
+ try{Lf=await leaflet()}catch(e){semMapa(box);return}
+ if(!MAPA){box.innerHTML='';MAPA=Lf.map(box,{scrollWheelZoom:false});tiles(Lf).addTo(MAPA);CAMADA=Lf.layerGroup().addTo(MAPA);
+  MAPA.on('popupopen',e=>{const a=e.popup.getElement().querySelector('[data-imovel]');if(a)a.addEventListener('click',ev=>{ev.preventDefault();irImovel(a.dataset.imovel)})})}
+ CAMADA.clearLayers();const pts=[];
+ LISTA.forEach(i=>{const c=coord(i);pts.push(c);
+  Lf.marker(c,{icon:pinIcon(Lf,i),title:i.ti,riseOnHover:true}).bindPopup(`<div class="pop">${foto(i,i.ti)}<div><small>${esc(i.b)} · ${esc(i.c)}</small><b>${esc(i.ti)}</b><em>${i.m==='lancamento'?'a partir de ':''}${brl(i.p)}</em><a href="${urlImovel(i.c)}" data-imovel="${esc(i.c)}">Ver imóvel →</a></div></div>`,{closeButton:true}).addTo(CAMADA)});
+ MAPA.invalidateSize();
+ if(pts.length)MAPA.fitBounds(pts,{padding:[60,60],maxZoom:14});else MAPA.setView([-27.6,-48.52],11);
+}
+function setVista(v){
+ vista=v;$('#vLista').setAttribute('aria-pressed',v==='lista');$('#vMapa').setAttribute('aria-pressed',v==='mapa');
+ $('#grid').hidden=v==='mapa';$('#mapa').hidden=v!=='mapa';
+ if(v==='mapa'){if(!MAPA)$('#mapa').innerHTML='<div class="carregando">Carregando o mapa…</div>';desenhaMapa()}
+}
+$('#vLista').onclick=()=>setVista('lista');$('#vMapa').onclick=()=>setVista('mapa');
+
+/* ===== página de cada imóvel ===== */
+const TITULO=document.title;
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const descr=i=>i.d||`${i.t} ${i.m==='lancamento'?'na planta ':''}em ${i.b}, ${i.ci}, com ${area(i)}${i.q?`, ${quartos(i)}`:''}${i.v?` e ${i.v} ${i.v>1?'vagas':'vaga'} de garagem`:''}.${i.f.length?` Destaques: ${i.f.join(', ')}.`:''} Fale com um corretor da Magic Island para agendar uma visita ou receber a ficha completa, com fotos e planta.`;
+const waGeral='Olá! Vim pelo site da Magic Island e gostaria de falar com um corretor.';
+function pagina(c,manterPos){
+ const i=IMOVEIS.find(x=>x.c===c),pg=$('#pg');
+ $('#home').hidden=true;pg.hidden=false;
+ if(PMAPA){PMAPA.remove();PMAPA=null}
+ if(!i){
+  pg.innerHTML=`<div class="wrap nf"><h1>Esse imóvel não está mais na vitrine</h1><p class="muted">O imóvel ${esc(c)} pode ter sido vendido ou saído do ar. Veja os outros imóveis ou fale com a gente pelo WhatsApp.</p><p><a class="btn pri" href="#imoveis">Ver imóveis</a></p></div>`;
+  document.title='Imóvel não encontrado | Magic Island Imóveis';$('#waF').href=waLink(waGeral);if(!manterPos)scrollTo(0,0);return;
+ }
+ const lanc=i.m==='lancamento',fav=favs.includes(i.c),FT=fotosDe(i);document.body.classList.add('empg');
+ const sim=IMOVEIS.filter(x=>x.c!==i.c).map(x=>({x,s:(x.r===i.r?2:0)+(x.t===i.t?1:0)+(x.m===i.m?1:0)-Math.abs(Math.log(x.p/i.p))})).sort((a,b)=>b.s-a.s).slice(0,3).map(o=>o.x);
+ document.title=`${i.ti} em ${i.b} | Magic Island Imóveis`;
+ pg.innerHTML=`<div class="wrap">
+ <nav class="trilha" aria-label="Você está em"><a href="#imoveis">← Todos os imóveis</a><span aria-hidden="true">·</span><span>${esc(i.r)}</span><span aria-hidden="true">›</span><span>${esc(i.b)}</span><span aria-hidden="true">›</span><span>${esc(i.c)}</span></nav>
+ <div class="gal"><div class="gsc" id="gSc" tabindex="0" aria-label="Fotos do imóvel">${FT.map((u,k)=>`<figure>${imgTag(u,`${i.ti}, foto ${k+1} de ${FT.length}`,k===0)}</figure>`).join('')}</div><button type="button" class="gnav ant" id="gAnt" aria-label="Foto anterior" disabled>‹</button><button type="button" class="gnav prox" id="gProx" aria-label="Próxima foto">›</button><span class="gcont" id="gCont">1 / ${FT.length}</span><span class="badge ${lanc?'l':''}">${lanc?esc(i.lan):esc(i.t)}</span><span class="ilus">${i.fotos&&i.fotos.length?'':'Imagens ilustrativas'}</span><button class="heart" data-fav="${esc(i.c)}" aria-pressed="${fav}" aria-label="Favoritar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></button></div>
+ <div class="gth" role="group" aria-label="Escolher foto">${FT.map((u,k)=>`<button type="button" data-g="${k}" aria-label="Foto ${k+1}" aria-current="${k===0}">${imgTag(u,'')}</button>`).join('')}</div>
+ <div class="pgg"><div>
+  <div class="kick">${lanc?'Lançamento · '+esc(i.lan):'Pronto para morar'}</div>
+  <h1>${esc(i.ti)}</h1>
+  <div class="loc2">${esc(i.t)} em ${esc(i.b)}, ${esc(i.ci)} · ${esc(i.r)}</div>
+  <div class="fic"><div><small>Área</small><b>${area(i)}</b></div>${i.q?`<div><small>Quartos</small><b>${i.q}${i.q2?'–'+i.q2:''}</b></div>`:''}<div><small>Vagas</small><b>${i.v||'—'}</b></div><div><small>Tipo</small><b>${esc(i.t)}</b></div></div>
+  <h2 class="sub">Sobre o imóvel</h2><p class="txt">${esc(descr(i))}</p>
+  ${i.f.length?`<h2 class="sub">Destaques</h2><div class="dest">${i.f.map(x=>`<span>${esc(cap(x))}</span>`).join('')}</div>`:''}
+  <h2 class="sub">Localização</h2><div class="pmapa" id="pMapa"><div class="carregando">Carregando o mapa…</div></div><p>O círculo mostra a região aproximada. O endereço exato é passado pelo corretor.</p>
+ </div>
+ <aside class="side" aria-label="Tenho interesse">
+  <div class="price">${lanc?'<small>a partir de</small>':''}${brl(i.p)}</div><div class="cod">Código ${esc(i.c)}</div>
+  <a class="bwa" href="${esc(waLink(msgInteresse(i)))}" target="_blank" rel="noopener">${WA_SVG}Tenho interesse</a>
+  <div class="ou">ou deixe seu contato</div>
+  <form id="pForm"><div><label for="pNome">Nome</label><input id="pNome" required autocomplete="name" maxlength="120"></div><div><label for="pTel">WhatsApp</label><input id="pTel" required inputmode="tel" autocomplete="tel" maxlength="30"></div><button class="btn pri" type="submit">Quero que me chamem</button><div class="ok" id="pOk" role="status"></div></form>
+  <div class="shr"><button type="button" id="pCopy">Copiar link</button><a href="${esc('https://wa.me/?text='+encodeURIComponent(`${i.ti} em ${i.b}: ${urlAbs(i.c)}`))}" target="_blank" rel="noopener">Enviar para alguém</a></div>
+ </aside></div>
+ <div class="mbar"><div class="price">${lanc?'<small>a partir de</small>':''}${brl(i.p)}</div><a class="bwa" href="${esc(waLink(msgInteresse(i)))}" target="_blank" rel="noopener">${WA_SVG}Tenho interesse</a></div>
+ ${sim.length?`<section class="sim"><div class="kick">Parecidos</div><h2>Você também pode gostar</h2><div class="grid">${sim.map(card).join('')}</div></section>`:''}
+ </div>`;
+ $('#waF').href=waLink(msgInteresse(i));
+ {const sc=$('#gSc'),n=FT.length,at=()=>Math.round(sc.scrollLeft/sc.clientWidth),ir=k=>sc.scrollTo({left:Math.max(0,Math.min(n-1,k))*sc.clientWidth,behavior:suave()});
+  const upd=()=>{const k=at();$('#gCont').textContent=`${k+1} / ${n}`;$('#gAnt').disabled=k<=0;$('#gProx').disabled=k>=n-1;$$('.gth button').forEach((b,j)=>b.setAttribute('aria-current',j===k))};
+  sc.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  $('#gAnt').onclick=()=>ir(at()-1);$('#gProx').onclick=()=>ir(at()+1);
+  sc.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();ir(at()-1)}if(e.key==='ArrowRight'){e.preventDefault();ir(at()+1)}});
+  $('.gth').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)ir(+b.dataset.g)})}
+ $('#pForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button'),o=$('#pOk'),nome=$('#pNome').value.trim();b.disabled=true;
+  const ok=await salvarContato({nome,whatsapp:$('#pTel').value.trim(),assunto:lanc?'Lançamento':'Quero comprar',mensagem:`Quero saber mais sobre o imóvel ${i.c} (${i.ti}, ${i.b}).`,imovel_codigo:i.c});
+  o.style.display='block';o.textContent=ok?`Obrigado, ${nome.split(' ')[0]}! Um corretor vai te chamar no WhatsApp em breve.`:'Não conseguimos enviar agora. Tente de novo ou chame a gente no WhatsApp.';if(ok)e.target.reset();b.disabled=false});
+ $('#pCopy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(urlAbs(i.c));b.textContent='Link copiado'}catch(_){b.textContent=urlAbs(i.c)}setTimeout(()=>{b.textContent='Copiar link'},2500)});
+ if(!manterPos)scrollTo(0,0);
+ mapaImovel(i);
+}
+async function mapaImovel(i){
+ let Lf;const box=()=>$('#pMapa');
+ try{Lf=await leaflet()}catch(e){if(box())semMapa(box());return}
+ const b=box();if(!b||PMAPA)return;b.innerHTML='';
+ const c=coord(i);PMAPA=Lf.map(b,{scrollWheelZoom:false}).setView(c,14);tiles(Lf).addTo(PMAPA);
+ Lf.circle(c,{radius:550,color:'#1F6FA8',weight:2,fillColor:'#1F6FA8',fillOpacity:.14}).addTo(PMAPA);
+ Lf.marker(c,{icon:pinIcon(Lf,i),title:i.ti,interactive:false}).addTo(PMAPA);
+}
+function mostrarHome(){
+ if($('#pg').hidden)return false;
+ if(PMAPA){PMAPA.remove();PMAPA=null}
+ $('#pg').hidden=true;$('#pg').innerHTML='';document.body.classList.remove('empg');$('#home').hidden=false;document.title=TITULO;$('#waF').href=waLink(waGeral);
+ if(MAPA)MAPA.invalidateSize();return true;
+}
+const codRota=()=>{const m=location.pathname.match(/^\/imovel\/([^/]+)\/?$/)||location.hash.match(/^#imovel-([A-Za-z0-9-]+)$/);return m?decodeURIComponent(m[1]):null};
+let posHome=0;
+function rota(voltando){const c=codRota();if(c){pagina(c)}else if(mostrarHome()&&voltando){scrollTo(0,posHome)}}
+function irImovel(c){
+ if($('#pg').hidden)posHome=scrollY;
+ if(PATHS){history.pushState({imovel:c},'',urlImovel(c));pagina(c)}else location.hash='imovel-'+c;
+}
+addEventListener('popstate',()=>rota(true));
+addEventListener('hashchange',()=>rota(true));
+const suave=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a');if(!a||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ if(a.dataset.imovel){e.preventDefault();irImovel(a.dataset.imovel);return}
+ const h=a.getAttribute('href')||'';
+ if(h.length>1&&h[0]==='#'&&!h.startsWith('#imovel-')){
+  const el=document.getElementById(h.slice(1));if(!el)return;e.preventDefault();
+  if(!$('#pg').hidden){if(PATHS)history.pushState({},'','/'+location.search);else{try{history.pushState(null,'',location.pathname+location.search)}catch(_){}}mostrarHome();el.scrollIntoView();return}
+  el.scrollIntoView({behavior:suave()});
+ }
+});
+$('#waF').href=waLink(waGeral);
+
+/* fotos de fundo só quando a pessoa chega perto */
+{const lz=$$('.lazybg');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{rootMargin:'600px 0px'});lz.forEach(x=>io.observe(x))}else lz.forEach(x=>x.classList.add('vis'))}
 render();
+rota();
 
 /* carteira do Supabase */
 async function carregarCarteira(){
  try{
   const r=await fetch(`${SB}/rest/v1/imoveis?select=*&ativo=eq.true&order=codigo`,{headers:{apikey:SBKEY}});
   if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
-  const L=rows.map(x=>({c:String(x.codigo),m:x.situacao==='lancamento'?'lancamento':'pronto',t:String(x.tipo),ti:String(x.titulo),b:String(x.bairro),ci:String(x.cidade),r:String(x.regiao),p:Number(x.preco),a:Number(x.area_min),a2:x.area_max?Number(x.area_max):undefined,q:Number(x.quartos_min)||0,q2:x.quartos_max?Number(x.quartos_max):undefined,v:Number(x.vagas)||0,f:Array.isArray(x.destaques)?x.destaques.map(String):[],lan:x.entrega?String(x.entrega):'Lançamento',foto:x.foto_url?String(x.foto_url):''}));
+  const L=rows.map(x=>({c:String(x.codigo),m:x.situacao==='lancamento'?'lancamento':'pronto',t:String(x.tipo),ti:String(x.titulo),b:String(x.bairro),ci:String(x.cidade),r:String(x.regiao),p:Number(x.preco),a:Number(x.area_min),a2:x.area_max?Number(x.area_max):undefined,q:Number(x.quartos_min)||0,q2:x.quartos_max?Number(x.quartos_max):undefined,v:Number(x.vagas)||0,f:Array.isArray(x.destaques)?x.destaques.map(String):[],lan:x.entrega?String(x.entrega):'Lançamento',foto:x.foto_url?String(x.foto_url):'',d:x.descricao?String(x.descricao):'',fotos:Array.isArray(x.fotos)?x.fotos.map(String):[],la:x.lat!=null?Number(x.lat):undefined,lo:x.lng!=null?Number(x.lng):undefined}));
   IMOVEIS.splice(0,IMOVEIS.length,...L);
   [['#fTipo','Todos os tipos',uniq('t')],['#fCidade','Todas as cidades',uniq('ci')]].forEach(([sel,first,arr])=>{const v=$(sel).value;$(sel).innerHTML=`<option value="">${first}</option>`;fill($(sel),arr);$(sel).value=arr.includes(v)?v:''});
   BA.splice(0,BA.length,...uniq('b'));
-  renderRegs();render();
+  renderRegs();render();if(codRota())pagina(codRota(),true);
  }catch(_){}
 }
 if(/^https?:$/.test(location.protocol))carregarCarteira();
