@@ -1,0 +1,19 @@
+-- 16 imóveis de exemplo (os mesmos embutidos no index.html). Rodar só se a tabela estiver vazia.
+insert into public.imoveis (codigo,situacao,tipo,titulo,bairro,cidade,regiao,preco,area_min,area_max,quartos_min,quartos_max,vagas,destaques,entrega,foto_url) values
+($$MI-1001$$,$$pronto$$,$$Apartamento$$,$$Frente mar com 3 suítes$$,$$Jurerê Internacional$$,$$Florianópolis$$,$$Norte da Ilha$$,4200000,186,null,3,null,3,array[$$frente mar$$,$$piscina$$,$$varanda gourmet$$]::text[],null,$$img/c3.jpg$$),
+($$MI-1002$$,$$pronto$$,$$Casa$$,$$Casa com vista para a Lagoa$$,$$Lagoa da Conceição$$,$$Florianópolis$$,$$Leste da Ilha$$,3150000,320,null,4,null,3,array[$$vista lagoa$$,$$aceita pet$$,$$jardim$$,$$piscina$$]::text[],null,$$img/c5.jpg$$),
+($$MI-1003$$,$$pronto$$,$$Apartamento$$,$$A 200 m da praia$$,$$Campeche$$,$$Florianópolis$$,$$Sul da Ilha$$,890000,78,null,2,null,1,array[$$perto da praia$$,$$aceita pet$$,$$churrasqueira$$]::text[],null,$$img/c1.jpg$$),
+($$MI-1004$$,$$pronto$$,$$Studio$$,$$Studio mobiliado para renda$$,$$Centro$$,$$Florianópolis$$,$$Centro$$,420000,32,null,1,null,0,array[$$mobiliado$$,$$bom para investir$$,$$perto da UFSC$$]::text[],null,$$img/c2.jpg$$),
+($$MI-1005$$,$$pronto$$,$$Cobertura$$,$$Cobertura sobre a Baía Norte$$,$$Agronômica$$,$$Florianópolis$$,$$Centro$$,2680000,240,null,3,null,3,array[$$vista mar$$,$$piscina privativa$$,$$terraço$$]::text[],null,$$img/c4.jpg$$),
+($$MI-1006$$,$$pronto$$,$$Casa$$,$$Casa colonial no pôr do sol$$,$$Santo Antônio de Lisboa$$,$$Florianópolis$$,$$Norte da Ilha$$,1950000,210,null,3,null,2,array[$$vista mar$$,$$aceita pet$$,$$quintal$$]::text[],null,$$img/c5.jpg$$),
+($$MI-1007$$,$$pronto$$,$$Apartamento$$,$$Dois quartos perto da UFSC$$,$$Itacorubi$$,$$Florianópolis$$,$$Centro$$,680000,64,null,2,null,1,array[$$perto da UFSC$$,$$bom para investir$$]::text[],null,$$img/c2.jpg$$),
+($$MI-1008$$,$$pronto$$,$$Terreno$$,$$Terreno plano em rua tranquila$$,$$Ribeirão da Ilha$$,$$Florianópolis$$,$$Sul da Ilha$$,520000,600,null,0,null,0,array[$$vista mar$$,$$escritura$$]::text[],null,$$img/c8.jpg$$),
+($$MI-1009$$,$$pronto$$,$$Apartamento$$,$$Com piscina, perto da praia$$,$$Ingleses$$,$$Florianópolis$$,$$Norte da Ilha$$,750000,70,null,2,null,1,array[$$perto da praia$$,$$piscina$$,$$bom para investir$$]::text[],null,$$img/c1.jpg$$),
+($$MI-1010$$,$$pronto$$,$$Apartamento$$,$$Amplo, com home office$$,$$Córrego Grande$$,$$Florianópolis$$,$$Centro$$,1250000,110,null,3,null,2,array[$$aceita pet$$,$$home office$$,$$área verde$$]::text[],null,$$img/c4.jpg$$),
+($$MI-1011$$,$$pronto$$,$$Apartamento$$,$$Três quartos perto de tudo$$,$$Kobrasol$$,$$São José$$,$$Continente$$,720000,98,null,3,null,2,array[$$perto do comércio$$,$$aceita pet$$]::text[],null,$$img/c2.jpg$$),
+($$MI-1012$$,$$pronto$$,$$Casa$$,$$Casa em bairro planejado$$,$$Pedra Branca$$,$$Palhoça$$,$$Continente$$,1380000,180,null,3,null,2,array[$$condomínio$$,$$aceita pet$$,$$jardim$$]::text[],null,$$img/c8.jpg$$),
+($$MI-2001$$,$$lancamento$$,$$Apartamento$$,$$Residencial Maré Alta$$,$$Campeche$$,$$Florianópolis$$,$$Sul da Ilha$$,980000,68,112,2,3,1,array[$$perto da praia$$,$$piscina$$]::text[],$$Entrega dez/2028$$,$$img/c1.jpg$$),
+($$MI-2002$$,$$lancamento$$,$$Apartamento$$,$$Brisa Norte Residence$$,$$Jurerê Internacional$$,$$Florianópolis$$,$$Norte da Ilha$$,2900000,150,210,3,null,2,array[$$perto da praia$$,$$rooftop$$]::text[],$$Entrega jun/2029$$,$$img/c3.jpg$$),
+($$MI-2003$$,$$lancamento$$,$$Apartamento$$,$$Vista Estreito$$,$$Estreito$$,$$Florianópolis$$,$$Continente$$,540000,42,74,1,2,1,array[$$vista da ponte$$,$$bom para investir$$]::text[],$$Entrega nov/2027$$,$$img/c6.jpg$$),
+($$MI-2004$$,$$lancamento$$,$$Studio$$,$$Lagoa Jardim Studios$$,$$Lagoa da Conceição$$,$$Florianópolis$$,$$Leste da Ilha$$,650000,30,45,1,null,0,array[$$bom para investir$$,$$perto da Lagoa$$]::text[],$$Entrega mar/2028$$,$$img/c5.jpg$$)
+on conflict (codigo) do nothing;

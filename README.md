@@ -12,6 +12,23 @@ Site público da imobiliária Magic Island (Florianópolis), com busca por filtr
 2. Em Settings > Environment Variables, crie `ANTHROPIC_API_KEY` com uma chave da API da Anthropic.
 3. Sem a chave, o site funciona igual, e a barra de IA usa uma busca local mais simples.
 
+## Páginas, SEO, WhatsApp e mapa
+
+- Cada imóvel tem página própria em `/imovel/CODIGO` (ex.: `/imovel/MI-1001`). `api/pagina.js` devolve o site já com título, descrição, imagem de prévia (WhatsApp, Instagram, Facebook) e dados estruturados para o Google. `/sitemap.xml` lista todas as páginas.
+- **WhatsApp:** preencha `WHATS` no começo do script do `index.html` (só dígitos, com 55 e DDD). Enquanto estiver vazio, os botões abrem o WhatsApp com a mensagem pronta e a pessoa escolhe o contato.
+- **Domínio:** se o site ganhar domínio próprio, troque `SITE` no `index.html`, os links do bloco `<!--SEO-->`, o `robots.txt` e crie `SITE_URL` na Vercel.
+- **Mapa:** Leaflet com mapa da CARTO/OpenStreetMap. Sem `lat`/`lng` no imóvel, o site usa o centro aproximado do bairro (tabela `GEO` no `index.html`).
+- **Fotos:** coluna `fotos` (links https) monta a galeria; sem ela, a página usa fotos ilustrativas.
+
+## Aviso de contato novo
+
+Cada contato gravado em `contatos` dispara a Edge Function `avisar-contato` (gatilho `contatos_avisar`, via pg_net). Ela avisa a equipe pelos canais configurados em Supabase > Edge Functions > Secrets:
+
+- E-mail (Resend): `RESEND_API_KEY` e `AVISO_EMAIL` (vários separados por vírgula). `AVISO_REMETENTE` opcional, depois de verificar um domínio no Resend.
+- WhatsApp (CallMeBot, gratuito): `CALLMEBOT_FONE` e `CALLMEBOT_APIKEY`. Para pegar a chave, mande "I allow callmebot to send me messages" para o número do CallMeBot (veja callmebot.com).
+
+O resultado do aviso fica nas colunas `avisado_em` e `aviso` do contato.
+
 ## Próximos passos
 
 - Carteira: tabela `imoveis` no projeto Supabase `magic-island`. O site lê de lá e usa a lista embutida se falhar.
