@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Magic Island | Hub imobiliário em Florianópolis</title>
+<title>Magic Island Imóveis | Hub imobiliário em Florianópolis</title>
 <meta name="claude:search" content="Site de imobiliária em Florianópolis com busca de imóveis. A pessoa filtra imóveis prontos ou lançamentos, vê os resultados em lista ou no mapa, abre a página de cada imóvel com fotos, mapa e botão de WhatsApp, faz um quiz do imóvel ideal ou descreve o que procura na barra Modo IA. Visual da marca Magic Island em verde mata, linho e dourado luz, foto aérea da Beira-Mar no topo, títulos em serifa.">
 <script>/* no site de verdade (Vercel) as páginas de imóvel ficam em /imovel/CODIGO; a base mantém fotos e arquivos no lugar */
 if(/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname))document.write('<base href="/">');</script>
@@ -13,7 +13,7 @@ if(/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostna
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Magic Island Imóveis">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Magic Island | A ilha tem um novo endereço">
+<meta property="og:title" content="Magic Island Imóveis | Imóveis à altura da Ilha da Magia">
 <meta property="og:description" content="Apartamentos, casas e lançamentos em Florianópolis e região, com quem conhece cada bairro da ilha.">
 <meta property="og:url" content="https://site-magic-island.vercel.app/">
 <meta property="og:image" content="https://site-magic-island.vercel.app/img/og.jpg">
@@ -23,8 +23,8 @@ if(/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostna
 <!--/SEO-->
 <meta name="theme-color" content="#102115">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="img/marca/ceu-m.webp" type="image/webp" media="(max-width:700px)">
-<link rel="preload" as="image" href="img/marca/ceu.webp" type="image/webp" media="(min-width:701px)">
+<link rel="preload" as="image" href="img/hero-m.webp" type="image/webp" media="(max-width:700px)">
+<link rel="preload" as="image" href="img/hero.webp" type="image/webp" media="(min-width:701px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@1,400;1,600&family=IBM+Plex+Sans:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -35,12 +35,10 @@ if(/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostna
    Linho #F4F1EA fundo claro, Luz #C2A35F acento e botões, Luz clara #D9C48C texto em destaque sobre escuro.
    IBM Plex Sans 500/600 nos títulos; Crimson Text itálico só em 1 a 3 palavras de detalhe (o <em> dos títulos); Poppins 400/600 em todo o resto, inclusive preços.
    Logo principal no cabeçalho e rodapé (mínimo 200 px de largura); abaixo disso, só o símbolo. Área de respiro = altura do "M".
-   FOTOGRAFIA (manual, págs. 9 a 11): céu entre folhas no topo (como a peça horizontal 16:9 PT), luz entre folhas com véu mata no quiz e na faixa
-   "Know the island. Live the magic.", textura de folha na seção do símbolo; as fotos aéreas de Floripa ficam em bairros, contato e cartões, sempre com véu mata.
+   FOTOS: as aéreas de Florianópolis, sempre com véu mata. Sem fotos de folha.
    SOBRETÍTULOS no padrão do manual: número em círculo + rótulo em caixa alta espaçada (IBM Plex Sans); sobre foto escura, rótulo em Luz.
    Selo e versões EN/ES não entram no site: o manual reserva o selo para brindes/adesivos e o EN/ES para peças a estrangeiros.
-   LAYOUT: cabeçalho fixo claro, hero com cartão de busca + barra IA à esquerda e título à direita, quiz, grade de cartões, bairros, serviços,
-   o símbolo em uma conta, faixa da assinatura, contato, rodapé. */
+   LAYOUT: cabeçalho fixo claro, hero com cartão de busca + barra IA à esquerda e título à direita, quiz, grade de cartões, bairros, serviços, contato, rodapé. */
 :root{color-scheme:light dark;
 --mata:#102115;--mata2:#0B170F;--folha:#294420;--broto:#7B904F;--linho:#F4F1EA;--luz:#C2A35F;--luzc:#D9C48C;
 --bg:light-dark(#F4F1EA,#0B170F);--card:light-dark(#FFFDF8,#13261A);--ink:light-dark(#102115,#F4F1EA);--soft:light-dark(#4B5A48,#BCC5B2);
@@ -65,8 +63,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 #home .band .kick{counter-increment:sec}
 #home .band .kick::before{content:counter(sec,decimal-leading-zero);width:32px;height:32px;border-radius:50%;background:var(--mata);color:var(--linho);display:grid;place-items:center;font:600 12px/1 "IBM Plex Sans",sans-serif;letter-spacing:0;flex:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #home .band .kick::before{background:var(--luz);color:var(--mata)}}:root[data-theme=dark] #home .band .kick::before{background:var(--luz);color:var(--mata)}
-:is(.ponte,.contato,.qside,.assina) .kick{color:var(--luz)!important}
-#home :is(.ponte,.contato,.qside,.assina) .kick::before{background:var(--luz)!important;color:var(--mata)!important}
+:is(.ponte,.contato,.qside) .kick{color:var(--luz)!important}
+#home :is(.ponte,.contato,.qside) .kick::before{background:var(--luz)!important;color:var(--mata)!important}
 .muted{color:var(--soft)}.small{font-size:13px}
 .ico{width:18px;height:18px;flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;text-decoration:none;color:var(--ink)}
@@ -93,9 +91,9 @@ nav.main a:hover{background:var(--tint)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .s{content:url(simbolo-branco.png)}}:root[data-theme=dark] .logo .s{content:url(simbolo-branco.png)}
 
 /* hero */
-.hero{position:relative;color:#fff;background:#1d4a52 url(img/marca/ceu.jpg) center 30%/cover no-repeat;background-image:image-set(url(img/marca/ceu.webp) type("image/webp"),url(img/marca/ceu.jpg) type("image/jpeg"))}
-@media(max-width:700px){.hero{background-position:left top;background-image:url(img/marca/ceu-m.jpg);background-image:image-set(url(img/marca/ceu-m.webp) type("image/webp"),url(img/marca/ceu-m.jpg) type("image/jpeg"))}}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,33,21,.82) 0%,rgba(16,33,21,.45) 48%,rgba(16,33,21,.12) 100%),linear-gradient(0deg,rgba(16,33,21,.45),transparent 40%)}
+.hero{position:relative;color:#fff;background:#102115 url(img/hero.jpg) center 40%/cover no-repeat;background-image:image-set(url(img/hero.webp) type("image/webp"),url(img/hero.jpg) type("image/jpeg"))}
+@media(max-width:700px){.hero{background-image:url(img/hero-m.jpg);background-image:image-set(url(img/hero-m.webp) type("image/webp"),url(img/hero-m.jpg) type("image/jpeg"))}}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,33,21,.88) 0%,rgba(16,33,21,.62) 45%,rgba(16,33,21,.35) 100%)}
 .hero .in{position:relative;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(36px,5vw,72px) max(5vw,16px);max-width:1320px;margin:0 auto}
 .pitch .kick{color:var(--luz)}
 .pitch h1{font-size:clamp(40px,4.8vw,64px);line-height:1.04}
@@ -190,7 +188,6 @@ form.f button{background:var(--luz);color:var(--mata);border:0}
 footer{background:var(--mata);color:#B7C1AE;font-size:14px;padding:44px max(5vw,16px) 0}
 footer .faixa{margin:36px calc(-1*max(5vw,16px)) 0;background:var(--folha);padding:14px max(5vw,16px);font:500 11.5px/1.4 "IBM Plex Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#D8DDCB}
 footer .faixa .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-footer .lema{font:600 19px/1.25 "IBM Plex Sans",sans-serif;color:var(--linho);margin:0}footer .lema em{display:block;font:italic 400 20px "Crimson Text",Georgia,serif;color:var(--luzc)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
 footer img{height:56px;width:auto;display:block;margin:14px 0}
 @media(max-width:560px){footer .wrap{flex-direction:column;text-align:center}footer img{height:110px;margin:6px auto}}
@@ -270,7 +267,7 @@ form.f .dd-p{top:calc(100% + 6px)}
 /* quiz */
 .quiz{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(16,33,21,.25)}
 .qside{position:relative;color:#fff;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:flex-end;min-height:520px;background:#102115 center/cover no-repeat}
-.qside.vis{background-image:url(img/marca/luz.jpg);background-image:image-set(url(img/marca/luz.webp) type("image/webp"),url(img/marca/luz.jpg) type("image/jpeg"));background-position:30% center}
+.qside.vis{background-image:url(img/c3.jpg);background-image:image-set(url(img/c3.webp) type("image/webp"),url(img/c3.jpg) type("image/jpeg"))}
 .qside::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,33,21,.25) 0%,rgba(16,33,21,.6) 45%,rgba(16,33,21,.94) 100%)}
 .qside>*{position:relative}
 
@@ -414,32 +411,8 @@ body.empg .wa{display:none}body.empg footer{padding-bottom:110px}}
 .wa:hover .tip,.wa:focus-visible .tip{opacity:1}
 @media(max-width:560px){.wa .tip{display:none}}
 
-/* o símbolo em uma conta (manual pág. 3) */
-.conta{position:relative}
-.conta .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:34px}
-.conta .intro p{margin:0;color:var(--soft);font-size:17px;max-width:34em}
-.eq{max-width:900px;display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:start;gap:14px}
-.eq figure{margin:0;text-align:center}
-.eq .tl{aspect-ratio:1;background:light-dark(#E9E4D8,#15291A);border-radius:12px;display:grid;place-items:center;padding:16%}
-.eq .tl i{width:100%;height:100%;display:block;background:var(--ink);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.eq .tl img{width:100%;height:100%;object-fit:contain}
-.eq .tl.res{background:var(--mata)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .eq .tl.res{background:var(--folha)}}:root[data-theme=dark] .eq .tl.res{background:var(--folha)}
-.eq figcaption b{display:block;font:600 16px "IBM Plex Sans",sans-serif;margin-top:12px}
-.eq figcaption span{display:block;font-size:14px;color:var(--soft);line-height:1.45}
-.eq .op{font:400 34px/1 "IBM Plex Sans",sans-serif;color:var(--broto);align-self:center;margin-top:-40px}
-@media(max-width:820px){.conta .intro{grid-template-columns:minmax(0,1fr)}.eq{grid-template-columns:1fr auto 1fr;row-gap:22px}.eq .op.eqs{display:none}.eq .op:nth-of-type(2){display:none}}
-/* faixa da assinatura (manual págs. 9 e 16) */
-.assina{position:relative;color:var(--linho);text-align:center;background:#102115 center/cover no-repeat;padding:clamp(72px,10vw,140px) max(5vw,16px)}
-.assina.vis{background-image:url(img/marca/folha.jpg);background-image:image-set(url(img/marca/folha.webp) type("image/webp"),url(img/marca/folha.jpg) type("image/jpeg"))}
-.assina::before{content:"";position:absolute;inset:0;background:rgba(16,33,21,.55)}
-.assina>*{position:relative}
-:is(.hero,.ponte,.contato,.qside,.assina) :is(h1,h2) em{color:var(--luzc)!important}
-.assina h2{font-size:clamp(38px,5vw,64px);font-weight:500}
-.assina h2 em{display:block;color:var(--luzc)!important;font-size:1.02em}
-.assina img{height:54px;width:auto;margin:clamp(34px,4vw,52px) auto 0;display:block}
-.assina p{margin:18px auto 0;max-width:34em;color:#E6E1D3}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:is(.hero,.ponte,.contato,.qside) :is(h1,h2) em{color:var(--luzc)!important}
 </style>
 </head>
 <body>
@@ -483,9 +456,9 @@ body.empg .wa{display:none}body.empg footer{padding-bottom:110px}}
    </form>
   </div>
   <div class="pitch">
-   <div class="kick">Hub imobiliário em Florianópolis</div>
-   <h1>A ilha tem um <em>novo endereço.</em></h1>
-   <p>Imóveis em Florianópolis, do primeiro contato às chaves na mão. Do apartamento na Beira-Mar à casa com vista para a Lagoa, com quem conhece cada bairro da ilha.</p>
+   <div class="kick">Imobiliária em Florianópolis e região</div>
+   <h1>Imóveis à altura <em>da Ilha da Magia</em></h1>
+   <p>Do apartamento na Beira-Mar à casa com vista para a Lagoa, com quem conhece cada bairro da ilha.</p>
    <div class="pills">
     <a class="pill hl" href="#quiz">Descubra o seu imóvel ideal ↓</a>
     <a class="pill" href="#servicos">Anunciar meu imóvel ↗</a>
@@ -541,7 +514,7 @@ body.empg .wa{display:none}body.empg footer{padding-bottom:110px}}
 <section class="band ponte lazybg" id="bairros">
  <div class="wrap">
   <div class="kick">Bairros</div>
-  <h2>Procure <em>pelo bairro.</em></h2>
+  <h2>Procure <em>pelo bairro</em></h2>
   <p>Do norte ao sul da ilha, e no continente. Toque num bairro para ver o que temos lá.</p>
   <div class="regs" id="regs"></div>
  </div>
@@ -550,7 +523,7 @@ body.empg .wa{display:none}body.empg footer{padding-bottom:110px}}
 <section class="band" id="servicos">
  <div class="wrap">
   <div class="kick">Serviços</div>
-  <h2>Para quem quer vender, <em>investir ou construir.</em></h2>
+  <h2>Para quem quer vender, <em>investir ou construir</em></h2>
   <div class="svc">
    <a class="sv" href="#contato" data-assunto="Anunciar meu imóvel"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M12 11v6M9 14h6"/></svg></span><h3>Anunciar meu imóvel</h3><p>Fotos profissionais, divulgação e atendimento aos interessados, do primeiro contato à escritura.</p><span class="go2">Quero anunciar →</span></a>
    <a class="sv" href="#contato" data-assunto="Avaliar meu imóvel"><span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Avaliar meu imóvel</h3><p>Uma avaliação com base em vendas reais do bairro, para saber quanto pedir.</p><span class="go2">Pedir avaliação →</span></a>
@@ -561,38 +534,11 @@ body.empg .wa{display:none}body.empg footer{padding-bottom:110px}}
  </div>
 </section>
 
-<section class="band conta" id="marca">
- <div class="wrap">
-  <div class="intro">
-   <div>
-    <div class="kick">Quem somos</div>
-    <h2>O nosso símbolo <em>em uma conta.</em></h2>
-   </div>
-   <p>A Magic Island é um hub imobiliário em Florianópolis. O símbolo junta o que a gente vende, onde a gente vive e o que cerca a ilha.</p>
-  </div>
-  <div class="eq">
-   <figure><div class="tl"><i style="--m:url(img/marca/conta-predios.png)"></i></div><figcaption><b>Prédios</b><span>O imóvel. A cidade que cresce.</span></figcaption></figure>
-   <span class="op" aria-hidden="true">+</span>
-   <figure><div class="tl"><i style="--m:url(img/marca/conta-morro.png)"></i></div><figcaption><b>Morro</b><span>A ilha. A terra firme.</span></figcaption></figure>
-   <span class="op eqs" aria-hidden="true">+</span>
-   <figure><div class="tl"><i style="--m:url(img/marca/conta-mar.png)"></i></div><figcaption><b>Mar</b><span>A água que cerca Floripa.</span></figcaption></figure>
-   <span class="op" aria-hidden="true">=</span>
-   <figure><div class="tl res"><img src="simbolo-branco.png" alt="Símbolo da Magic Island" loading="lazy"></div><figcaption><b>Magic Island</b><span>Morar na ilha.</span></figcaption></figure>
-  </div>
- </div>
-</section>
-
-<section class="assina lazybg" aria-label="Assinatura Magic Island">
- <h2>Know the island. <em>Live the magic.</em></h2>
- <p>Conhecer a ilha por dentro e viver o melhor dela: é isso que a gente entrega, do primeiro contato às chaves na mão.</p>
- <img src="logo-branco.png" alt="Magic Island, hub imobiliário em Florianópolis" loading="lazy">
-</section>
-
 <section class="band contato lazybg" id="contato">
  <div class="wrap cgrid">
   <div>
    <div class="kick">Contato</div>
-   <h2>Vamos encontrar <em>o seu lugar</em> na ilha.</h2>
+   <h2>Vamos encontrar <em>o seu lugar</em> na ilha</h2>
    <p>Deixe seu contato e o que procura. Um corretor da Magic Island responde pelo canal que você preferir.</p>
   </div>
   <form class="f" id="cform">
@@ -612,8 +558,7 @@ body.empg .wa{display:none}body.empg footer{padding-bottom:110px}}
 <footer>
  <div class="wrap">
   <picture><source media="(max-width:560px)" srcset="logo-vertical-branco.png"><img src="logo-branco.png" alt="Magic Island, hub imobiliário em Florianópolis"></picture>
-  <p class="lema">Know the island. <em>Live the magic.</em></p>
-  <div><a href="#imoveis">Imóveis</a> · <a href="#bairros">Bairros</a> · <a href="#marca">Quem somos</a> · <a href="#servicos">Serviços</a> · <a href="#contato">Contato</a><br>Florianópolis e região · Primeira versão do site, dezembro de 2026</div>
+  <div><a href="#imoveis">Imóveis</a> · <a href="#bairros">Bairros</a> · <a href="#servicos">Serviços</a> · <a href="#contato">Contato</a><br>Florianópolis e região · Primeira versão do site, dezembro de 2026</div>
  </div>
  <div class="faixa"><div class="wrap"><span>Magic Island · Hub imobiliário em Florianópolis</span><span>Florianópolis · São José · Palhoça</span></div></div>
 </footer>
