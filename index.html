@@ -55,7 +55,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ico{width:18px;height:18px;flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;text-decoration:none;color:var(--ink)}
 .btn.pri{background:var(--oc);border-color:var(--oc);color:#fff}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* header */
 header{position:sticky;top:0;z-index:30;background:light-dark(rgba(251,248,241,.97),rgba(10,28,46,.97));backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
@@ -230,6 +230,8 @@ form.f .dd-p{top:calc(100% + 6px)}
 .opb[aria-expanded=true] .dd-ch{transform:rotate(180deg)}
 .opp{position:absolute;left:0;top:calc(100% + 8px);z-index:25;width:min(420px,calc(100vw - 40px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 26px 60px rgba(14,47,79,.22);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s}
 .opp.on{opacity:1;visibility:visible;transform:none}
+.opp:not(.on){display:none}
+@media(max-width:700px){.fbar{position:relative}.opw{position:static}.opp{left:12px;right:12px;width:auto}}
 .opp h4{margin:0 0 12px;font-family:Sora;font-weight:600;font-size:15px}
 .opg{display:flex;flex-wrap:wrap;gap:8px}
 .opg button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:14.5px}
