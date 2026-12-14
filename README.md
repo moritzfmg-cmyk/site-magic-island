@@ -34,3 +34,14 @@ O resultado do aviso fica nas colunas `avisado_em` e `aviso` do contato.
 - Carteira: tabela `imoveis` no projeto Supabase `magic-island`. O site lê de lá e usa a lista embutida se falhar.
 - Contatos do formulário: tabela `contatos` no mesmo projeto (visitantes só inserem, não leem). Veja os contatos no painel do Supabase, em Table Editor.
 - Para cadastrar ou editar imóveis, use o Table Editor do Supabase na tabela `imoveis` (coluna `ativo` esconde um imóvel do site).
+
+## Identidade visual
+
+Segue o *Manual de uso da marca* da Magic Island:
+
+- **Cores** (variáveis no topo do CSS): Mata `#102115` (principal), Folha `#294420`, Broto `#7B904F`, Linho `#F4F1EA` (fundo claro), Luz `#C2A35F` (acento e botões) e Luz clara `#D9C48C` (destaque sobre fundo escuro).
+- **Fontes:** IBM Plex Sans 500/600 nos títulos, Crimson Text itálico só nas 1 a 3 palavras de detalhe (o `<em>` dos títulos) e Poppins 400/600 em todo o resto, inclusive preços.
+- **Logo:** `logo.png` (mata) e `logo-branco.png` (linho) são a versão principal, usada com no mínimo 200 px de largura. Em telas muito estreitas o cabeçalho mostra só o símbolo (`simbolo.png` / `simbolo-branco.png`). `simbolo-luz.png` é o símbolo em dourado. Favicon e ícone do celular: `favicon.png` e `apple-touch-icon.png`.
+- **Fotos:** as aéreas de Florianópolis, sempre com véu mata (sem fotos de folha).
+- **Sobretítulos:** número em círculo + rótulo em caixa alta espaçada, como nas páginas do manual. Logo vertical (`logo-vertical-branco.png`) no rodapé do celular, onde o espaço é alto.
+- **Fora do site, de propósito:** o selo (o manual reserva para brindes e adesivos) e as versões EN/ES (para peças voltadas a estrangeiros).
